@@ -1,5 +1,5 @@
 {
-  "name": "Dressmaker Typescript",
+  "name": "dressmaker-typescript",
   "version": "0.1.0",
   "description": "Reference types and common helpers for modding the game Dressmaker",
   "type": "module",
