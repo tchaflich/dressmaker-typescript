@@ -11,5 +11,8 @@
     "moduleResolution": "nodenext",
     "allowImportingTsExtensions": true,
     "strictNullChecks": false,
-  }
+  },
+  "include": [
+    "src/"
+  ]
 }
