@@ -1,8 +1,16 @@
-I found myself making multiple mods for the game Dressmaker using TypeScript - anything that I would otherwise copy-paste, I am putting in here.
+Alsciaucat's Dressmaker Mod Generator Scripts
 
-Feel free to use this to help with your own mods. Please credit `alsciaucat` where you upload if you do.
+(todo)
 
-Everything here should be _compatible_ with Styles Expanded, but not _require_ it.
+---
+
+## Credits & Thanks
+
+- [Yuuma's Modloader](https://www.nexusmods.com/dressmaker/mods/1?tab=description) for creating the structure that allowed an entire community to thrive.
+- [Dressmaker Modding Discord](https://discord.gg/6CArUaJKe7) for patiently answering my questions and providing support to mod users and creators alike.
+- [PlaidMaker](https://www.plaidmaker.com/) gave me the idea to generate plaids dynamically according to a series of definitions.
+- [ColorKit](https://colorkit.co/) for helping me name and adjust colors and make palettes
+- [ColorNamer](https://colornamer.robertcooper.me/) for having better names than ColorKit
 
 ---
 

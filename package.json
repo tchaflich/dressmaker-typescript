@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "lint": "tsc --noEmit && npx eslint **/*.ts",
-    "test": "vitest"
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "build:plaids": "tsx plaids/build.ts",
+    "build:solids": "tsx solids/build.ts",
+    "build": "rimraf build && mkdir build && npm run build:plaids && npm run build:solids"
   },
   "author": {
     "email": "tchaflich@gmail.com",
@@ -16,12 +20,14 @@
     "@eslint/js": "^10.0.1",
     "@types/lodash": "^4.17.28",
     "adm-zip": "^0.6.1",
+    "chalk": "^6.0.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "jiti": "^2.7.0",
     "lodash": "^4.18.1",
     "prettier": "^3.10.3",
     "prettier-eslint": "^17.1.3",
+    "rimraf": "^6.1.6",
     "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
@@ -29,6 +35,7 @@
     "vitest": "^5.1.2"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2"
   }
 }

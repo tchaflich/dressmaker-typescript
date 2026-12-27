@@ -1,4 +1,3 @@
-import { describe, test, expect } from "vitest";
 import { tagMapToWeightsList } from "./tagMapToWeightsList.ts";
 import {
   FabricTagStylesExpanded,
@@ -23,6 +22,26 @@ describe("tagMapToWeightsList.ts", () => {
     ]);
   });
   test("returns tags sorted: vanilla alphabetical, styles expanded alphabetical", () => {
+    expect(
+      tagMapToWeightsList({
+        [FabricTagStylesExpanded.African]: 10,
+        [FabricTagVanilla.Casual]: 10,
+      }),
+    ).toEqual([
+      { tag: "Casual", weight: 10 },
+      { tag: "stylesexpanded.African", weight: 10 },
+    ]);
+
+    expect(
+      tagMapToWeightsList({
+        [FabricTagVanilla.Eveningwear]: 10,
+        [FabricTagVanilla.Casual]: 10,
+      }),
+    ).toEqual([
+      { tag: "Casual", weight: 10 },
+      { tag: "Eveningwear", weight: 10 },
+    ]);
+
     expect(
       tagMapToWeightsList({
         [FabricTagVanilla.Uncomfortable]: 1,
