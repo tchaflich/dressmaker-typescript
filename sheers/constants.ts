@@ -29,8 +29,3 @@ export const SHEER_FABRIC_COST: Record<SheerType, number> = {
   [SheerType.Chiffon]: 50,
   [SheerType.Organza]: 65,
 };
-
-// alpha [0-255]
-// export const SHEER_DEFAULT_OPACITY: Record<SheerType, number> = {
-//   [SheerType.Organza]: parseInt('52', 16),
-// }

@@ -2,7 +2,7 @@ import AdmZip from "adm-zip";
 import chalk from "chalk";
 import Color from "color";
 import lodash from "lodash";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
 import { colorFabricProperties } from "../common/colorFabricProperties.ts";
@@ -23,6 +23,7 @@ import {
   SHEER_SHADER,
   SheerType,
 } from "./constants.ts";
+import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
 
 const BUILD_LOCATION = "build/sheers";
 
@@ -125,7 +126,16 @@ sheerFabricTypes.forEach((sheerFabricType: SheerType, index) => {
 
   const archive = new AdmZip();
   archive.addFile("mod.json", JSON.stringify(vanillaJSON, null, 2));
-  archive.addLocalFolder(`${import.meta.dirname}/assets`, "");
+  archive.addLocalFile(
+    `${import.meta.dirname}/assets/icon-${nameToId(sheerFabricType)}.png`,
+    "",
+    "icon.png",
+  );
+  archive.addLocalFile(
+    `${import.meta.dirname}/assets/banner-${nameToId(sheerFabricType)}.png`,
+    "",
+    "pack-banner.png",
+  );
 
   archive.writeZip(ZIP_FILE_LOCATION);
 
@@ -159,7 +169,8 @@ sheerFabricTypes.forEach((sheerFabricType: SheerType, index) => {
 // patterned sheers
 
 const patternedSheers: Array<{
-  sheerFabricType: SheerType;
+  sheerFabricType?: SheerType;
+  fabricType?: FabricTypeVanilla;
   typeName: string;
   baseFabric: string;
   cost: number;
@@ -182,17 +193,23 @@ const patternedSheers: Array<{
     typeName: "Nouveau",
     cost: 50,
   },
+  {
+    fabricType: FabricTypeVanilla.Lace,
+    typeName: "French",
+    baseFabric: "Lace French Beige",
+    cost: 30,
+  },
 ];
 
 patternedSheers.forEach(
-  ({ sheerFabricType, typeName, baseFabric, cost }, index) => {
+  ({ sheerFabricType, typeName, baseFabric, cost, fabricType }, index) => {
     const table = new FabricTable();
-    const realFabricType = SHEER_FABRIC_TYPE[sheerFabricType];
+    const realFabricType = fabricType ?? SHEER_FABRIC_TYPE[sheerFabricType];
     const defaultFabricTags = getDefaultFabricTags(realFabricType);
 
     colorFabricProperties.forEach(({ color, tags, unlockLevel }) => {
-      const id = `${color.id}-${nameToId(typeName + " " + sheerFabricType)}`;
-      const name = `${color.name} ${typeName} ${sheerFabricType}`;
+      const id = `${color.id}-${nameToId(typeName + " " + (sheerFabricType ?? realFabricType))}`;
+      const name = `${color.name} ${typeName} ${sheerFabricType ?? realFabricType}`;
       const staggeredUnlockLevel = lodash.clamp(unlockLevel + index + 12, 50);
 
       const fabric: Fabric = {
@@ -213,7 +230,7 @@ patternedSheers.forEach(
         },
         tagWeights: tagMapToWeightsList({
           [FabricTagVanilla.Patterned]: 100,
-          [FabricTagVanilla.Sheer]: 100,
+          [FabricTagVanilla.Sheer]: sheerFabricType ? 100 : 50,
           ...defaultFabricTags,
           ...tags,
         }),
@@ -223,7 +240,7 @@ patternedSheers.forEach(
     });
 
     console.log(
-      `Creating ${chalk.green(table.getAllFabrics().length)} sheer fabrics for type ${chalk.green(typeName)} ${chalk.green(sheerFabricType)}`,
+      `Creating ${chalk.green(table.getAllFabrics().length)} sheer fabrics for type ${chalk.green(typeName)} ${chalk.green(sheerFabricType ?? realFabricType)}`,
     );
 
     if (!lodash.isEqual(table.getOnlyVanillaFabrics(), table.getAllFabrics())) {
@@ -235,25 +252,56 @@ patternedSheers.forEach(
     }
 
     const vanillaJSON: ModLoaderJSON = {
-      id: `alsciaucat-sheers-${nameToId(typeName + " " + sheerFabricType)}`,
-      name: `Alsciaucat's Sheer Fabrics - ${typeName + " " + sheerFabricType}`,
+      id: `alsciaucat-sheers-${nameToId(typeName + " " + (sheerFabricType ?? realFabricType))}`,
+      name: `Alsciaucat's Sheer Fabrics - ${typeName + " " + (sheerFabricType ?? realFabricType)}`,
       author: "alsciaucat",
       version: "0.1.0",
-      description: `A collection of sheer ${typeName} ${sheerFabricType} fabrics in my ${colorFabricProperties.length}-color palette.`,
+      description: `A collection of sheer ${typeName} ${sheerFabricType ?? realFabricType} fabrics in my ${colorFabricProperties.length}-color palette.`,
       banner: "pack-banner.png",
       icon: "icon.png",
       fabrics: table.getOnlyVanillaFabrics(),
     };
 
-    const MOD_FILE_PREVIEW_LOCATION = `${BUILD_LOCATION}/mod-${nameToId(typeName + " " + sheerFabricType)}-${VERSION}.json`;
-    const ZIP_FILE_LOCATION = `${BUILD_LOCATION}/alsciaucat-sheers-${nameToId(typeName + " " + sheerFabricType)}-${VERSION}.zip`;
-    const BBCODE_PREVIEW_LOCATION = `${BUILD_LOCATION}/${nameToId(typeName + " " + sheerFabricType)}-${VERSION}.bbcode`;
+    const PACK_IDENTIFIER = nameToId(
+      typeName + " " + (sheerFabricType ?? realFabricType),
+    );
+    const MOD_FILE_PREVIEW_LOCATION = `${BUILD_LOCATION}/mod-${PACK_IDENTIFIER}-${VERSION}.json`;
+    const ZIP_FILE_LOCATION = `${BUILD_LOCATION}/alsciaucat-sheers-${PACK_IDENTIFIER}-${VERSION}.zip`;
+    const BBCODE_PREVIEW_LOCATION = `${BUILD_LOCATION}/${PACK_IDENTIFIER}-${VERSION}.bbcode`;
 
     writeFile(MOD_FILE_PREVIEW_LOCATION, JSON.stringify(vanillaJSON, null, 2));
 
     const archive = new AdmZip();
     archive.addFile("mod.json", JSON.stringify(vanillaJSON, null, 2));
-    archive.addLocalFolder(`${import.meta.dirname}/assets`, "");
+    const iconName = `${import.meta.dirname}/assets/icon-${PACK_IDENTIFIER}.png`;
+    const bannerName = `${import.meta.dirname}/assets/banner-${PACK_IDENTIFIER}.png`;
+    if (existsSync(iconName)) {
+      archive.addLocalFile(iconName, "", "icon.png");
+    } else {
+      console.log(
+        chalk.red(`Make sure to add an icon for ${typeName}`),
+        iconName,
+      );
+      archive.addLocalFile(
+        `${import.meta.dirname}/assets/icon.png`,
+        "",
+        "icon.png",
+      );
+    }
+
+    if (existsSync(bannerName)) {
+      archive.addLocalFile(bannerName, "", "pack-banner.png");
+    } else {
+      console.log(
+        chalk.red(`Make sure to add a banner for ${typeName}`),
+        bannerName,
+      );
+      archive.addLocalFile(
+        `${import.meta.dirname}/assets/pack-banner.png`,
+        "",
+        "pack-banner.png",
+      );
+    }
 
     archive.writeZip(ZIP_FILE_LOCATION);
 

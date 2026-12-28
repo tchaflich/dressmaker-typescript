@@ -129,7 +129,19 @@ fabricTypes.forEach((fabricType, index) => {
 
   const archive = new AdmZip();
   archive.addFile("mod.json", JSON.stringify(vanillaJSON, null, 2));
-  archive.addLocalFolder(`${import.meta.dirname}/assets`, "");
+  archive.addLocalFile(
+    `${import.meta.dirname}/assets/banner-${nameToId(fabricType)}.png`,
+    "",
+    "pack-banner.png",
+  );
+  archive.addLocalFile(
+    `${import.meta.dirname}/assets/icon-${nameToId(fabricType)}.png`,
+    "",
+    "icon.png",
+  );
+  if (fabricType === FabricTypeVanilla.Burlap) {
+    archive.addLocalFile(`${import.meta.dirname}/assets/burlap-bleached.png`);
+  }
 
   archive.writeZip(ZIP_FILE_LOCATION);
 
