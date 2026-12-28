@@ -1,1 +1,302 @@
-// todo: define tags for colors
+import {
+  AbyssalBlue,
+  AnilinePurple,
+  Artichoke,
+  Cappuccino,
+  CarnationPink,
+  Cobalt,
+  Color,
+  Cream,
+  DarkPine,
+  DavyGrey,
+  DeepIndigo,
+  DustyViolet,
+  Garnet,
+  GreenTea,
+  Murasaki,
+  Oatmeal,
+  PeachBud,
+  PersianRed,
+  Pomegranate,
+  Pumpkin,
+  RainyDay,
+  Raisin,
+  RootBeer,
+  Saffron,
+  Sappanwood,
+  SeaFoam,
+  Shadow,
+  Sunlight,
+  Terrestrial,
+  Verdigris,
+  WoadSky,
+} from "../common/colorPalette.ts";
+import { TagMap } from "../common/referenceData/defaultFabricTags.ts";
+import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
+
+type SolidColorFabricStuff = {
+  color: Color;
+  tags?: TagMap;
+  unlockLevel: number;
+};
+
+export const colorFabricProperties: SolidColorFabricStuff[] = [
+  {
+    color: Shadow,
+    tags: {
+      [FabricTagVanilla.Gothic]: 80,
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Formal]: 25,
+      [FabricTagVanilla.Professional]: 50,
+    },
+    unlockLevel: 1,
+  },
+  {
+    color: Cream,
+    tags: {
+      [FabricTagVanilla.Gothic]: 50,
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Formal]: 10,
+      [FabricTagVanilla.Playful]: 10,
+      [FabricTagVanilla.Professional]: 25,
+    },
+    unlockLevel: 1,
+  },
+  {
+    color: DavyGrey,
+    tags: {
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Formal]: 25,
+      [FabricTagVanilla.Professional]: 50,
+    },
+    unlockLevel: 8,
+  },
+  {
+    color: RainyDay,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+      [FabricTagVanilla.Playful]: 10,
+      [FabricTagVanilla.Professional]: 50,
+    },
+    unlockLevel: 4,
+  },
+
+  {
+    color: Garnet,
+    tags: {
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Formal]: 10,
+      [FabricTagVanilla.Glamour]: 25,
+      [FabricTagVanilla.Professional]: 50,
+    },
+    unlockLevel: 3,
+  },
+  {
+    color: PersianRed,
+    tags: {
+      [FabricTagVanilla.Glamour]: 10,
+      [FabricTagVanilla.Playful]: 10,
+      [FabricTagVanilla.Risque]: 25,
+      [FabricTagVanilla.Romantic]: 10,
+    },
+    unlockLevel: 2,
+  },
+  {
+    color: CarnationPink,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+      [FabricTagVanilla.Cute]: 80,
+      [FabricTagVanilla.Romantic]: 50,
+      [FabricTagVanilla.Playful]: 50,
+    },
+    unlockLevel: 5,
+  },
+  {
+    color: PeachBud,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+      [FabricTagVanilla.Cute]: 25,
+      [FabricTagVanilla.Playful]: 25,
+      [FabricTagVanilla.Romantic]: 80,
+    },
+    unlockLevel: 6,
+  },
+  {
+    color: Sappanwood,
+    tags: {
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Romantic]: 10,
+    },
+    unlockLevel: 6,
+  },
+  {
+    color: Pomegranate,
+    tags: {
+      [FabricTagVanilla.Risque]: 25,
+      [FabricTagVanilla.Romantic]: 50,
+    },
+    unlockLevel: 7,
+  },
+  {
+    color: DustyViolet,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+      [FabricTagVanilla.Cute]: 25,
+      [FabricTagVanilla.Playful]: 50,
+    },
+    unlockLevel: 3,
+  },
+  {
+    color: Murasaki,
+    tags: {
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Gothic]: 10,
+    },
+    unlockLevel: 2,
+  },
+  {
+    color: Raisin,
+    tags: {
+      [FabricTagVanilla.Elegant]: 10,
+    },
+    unlockLevel: 4,
+  },
+  {
+    color: AnilinePurple,
+    tags: {
+      [FabricTagVanilla.Eclectic]: 10,
+      [FabricTagVanilla.Elaborate]: 10,
+      [FabricTagVanilla.Glamour]: 80,
+    },
+    unlockLevel: 5,
+  },
+  {
+    color: AbyssalBlue,
+    tags: {
+      [FabricTagVanilla.Elegant]: 50,
+      [FabricTagVanilla.Gothic]: 25,
+      [FabricTagVanilla.Professional]: 80,
+    },
+    unlockLevel: 1,
+  },
+  {
+    color: DeepIndigo,
+    tags: {
+      [FabricTagVanilla.Formal]: 25,
+    },
+    unlockLevel: 2,
+  },
+  {
+    color: Cobalt,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+    },
+    unlockLevel: 7,
+  },
+  {
+    color: WoadSky,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+      [FabricTagVanilla.Cute]: 25,
+      [FabricTagVanilla.Playful]: 10,
+    },
+    unlockLevel: 5,
+  },
+  {
+    color: Verdigris,
+    tags: {
+      [FabricTagVanilla.Casual]: 25,
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Playful]: 10,
+    },
+    unlockLevel: 6,
+  },
+  {
+    color: SeaFoam,
+    tags: {
+      [FabricTagVanilla.Casual]: 25,
+      [FabricTagVanilla.Cute]: 25,
+      [FabricTagVanilla.Playful]: 25,
+    },
+    unlockLevel: 4,
+  },
+  {
+    color: DarkPine,
+    tags: {
+      [FabricTagVanilla.Elegant]: 10,
+      [FabricTagVanilla.Professional]: 25,
+    },
+    unlockLevel: 1,
+  },
+  {
+    color: Terrestrial,
+    tags: {},
+    unlockLevel: 3,
+  },
+  {
+    color: Artichoke,
+    tags: {
+      [FabricTagVanilla.Formal]: 10,
+      [FabricTagVanilla.Professional]: 25,
+    },
+    unlockLevel: 4,
+  },
+  {
+    color: GreenTea,
+    tags: {
+      [FabricTagVanilla.Casual]: 25,
+      [FabricTagVanilla.Cute]: 25,
+    },
+    unlockLevel: 5,
+  },
+  {
+    color: Saffron,
+    tags: {
+      [FabricTagVanilla.Cute]: 50,
+      [FabricTagVanilla.Eclectic]: 10,
+    },
+    unlockLevel: 7,
+  },
+  {
+    color: Pumpkin,
+    tags: {
+      [FabricTagVanilla.Cute]: 25,
+      [FabricTagVanilla.Eclectic]: 10,
+    },
+    unlockLevel: 8,
+  },
+  {
+    color: Sunlight,
+    tags: {
+      [FabricTagVanilla.Casual]: 50,
+      [FabricTagVanilla.Cute]: 25,
+      [FabricTagVanilla.Playful]: 25,
+    },
+    unlockLevel: 4,
+  },
+  {
+    color: RootBeer,
+    tags: {
+      [FabricTagVanilla.Formal]: 10,
+      [FabricTagVanilla.Professional]: 25,
+    },
+    unlockLevel: 8,
+  },
+  {
+    color: Cappuccino,
+    tags: {
+      [FabricTagVanilla.Formal]: 10,
+      [FabricTagVanilla.Professional]: 50,
+    },
+    unlockLevel: 5,
+  },
+  {
+    color: Oatmeal,
+    tags: {
+      [FabricTagVanilla.Casual]: 25,
+      [FabricTagVanilla.Formal]: 10,
+      [FabricTagVanilla.Professional]: 50,
+    },
+    unlockLevel: 2,
+  },
+];
