@@ -9,7 +9,8 @@
     "test:coverage": "vitest --coverage",
     "build:plaids": "tsx plaids/build.ts",
     "build:solids": "tsx solids/build.ts",
-    "build": "rimraf build && mkdir build && npm run build:plaids && npm run build:solids"
+    "build:sheers": "tsx sheers/build.ts",
+    "build": "rimraf build && mkdir build && npm run build:plaids && npm run build:solids && npm run build:sheers"
   },
   "author": {
     "email": "tchaflich@gmail.com",

@@ -30,9 +30,9 @@ import {
   Terrestrial,
   Verdigris,
   WoadSky,
-} from "../common/colorPalette.ts";
-import { TagMap } from "../common/referenceData/defaultFabricTags.ts";
-import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
+} from "./colorPalette.ts";
+import { TagMap } from "./referenceData/defaultFabricTags.ts";
+import { FabricTagVanilla } from "./referenceData/FabricTag.ts";
 
 type SolidColorFabricStuff = {
   color: PaletteColor;

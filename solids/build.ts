@@ -22,7 +22,7 @@ import { BBCodeTable } from "../common/utilityFunctions/BBCodeTable.ts";
 import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
 import { nameToId } from "../common/utilityFunctions/nameToId.ts";
 import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
-import { colorFabricProperties } from "./colorFabricProperties.ts";
+import { colorFabricProperties } from "../common/colorFabricProperties.ts";
 
 const BUILD_LOCATION = "build/solids";
 
