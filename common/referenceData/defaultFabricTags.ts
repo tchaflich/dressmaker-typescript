@@ -38,7 +38,7 @@ const DEFAULT_FABRIC_TAGS: Record<FabricType, TagMap> = {
     [FabricTagVanilla.Eveningwear]: 50,
     [FabricTagVanilla.Glamour]: 50,
     [FabricTagVanilla.Elaborate]: 50,
-    [FabricTagVanilla.Shimmering]: 50,
+    [FabricTagVanilla.Shimmering]: 100,
   },
   [FabricTypeVanilla.Silk]: {
     [FabricTagVanilla.Elegant]: 50,
