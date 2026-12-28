@@ -27,10 +27,24 @@ export type FabricMaterialProperties = {
   /**
    * mysterious things live in here
    */
-  floats?: object;
+  floats?: Record<string, unknown>;
+
+  /**
+   * it is a mystery. to me.
+   */
+  colors?: Record<string, unknown>;
 
   mainTextureScale?: [number, number];
   color: string;
+
+  /**
+   * "keywords": [
+          "_ALBEDOOPACITY_ON",
+          "_ANISOTROPIC_ON",
+          "_DIFFUSEREDUCESSPECULAR_OFF"
+        ]
+   */
+  keywords?: string[];
 };
 
 /**

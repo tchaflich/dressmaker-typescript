@@ -16,7 +16,7 @@ const DEFAULT_BASE_FABRICS: Record<FabricType, string> = {
   [FabricTypeVanilla.Cotton]: "CottonWhite",
   [FabricTypeVanilla.Lace]: "LaceSnowPetal",
   [FabricTypeVanilla.Linen]: "LinenEggshell",
-  [FabricTypeVanilla.Sequin]: "Sequin Joan d'Arc",
+  [FabricTypeVanilla.Sequin]: "Sequins Pearl",
   [FabricTypeVanilla.Silk]: "SilkSnowdropWhite",
   [FabricTypeVanilla.Velvet]: "VelvetIvory",
   [FabricTypeVanilla.Wool]: "WhiteWool",
@@ -48,7 +48,6 @@ const DEFAULT_OPAQUE_MATERIAL_PROPERTIES: Partial<
       _ReflectionStrength: 0.05,
       _Smoothness: 0.05,
     },
-    mainTextureScale: [12.0, 12.0],
     color: "#ffffff",
   },
   [FabricTypeVanilla.Wool]: {
@@ -58,8 +57,38 @@ const DEFAULT_OPAQUE_MATERIAL_PROPERTIES: Partial<
       _ReflectionStrength: 0.05,
       _Smoothness: 0.05,
     },
-    mainTextureScale: [12.0, 12.0],
     color: "#ffffff",
+  },
+  [FabricTypeVanilla.Velvet]: {
+    shader: "$defaultFabricShader",
+    color: "#ffffff",
+    keywords: [
+      "_ALBEDOOPACITY_ON",
+      "_ANISOTROPIC_ON",
+      "_DIFFUSEREDUCESSPECULAR_OFF",
+    ],
+  },
+  [FabricTypeVanilla.Lace]: {
+    shader: "$defaultFabricShader",
+    color: "#ffffff",
+    floats: {
+      _Smoothness: 0.35,
+    },
+    colors: {
+      _SpecularColor: "#ffffff",
+    },
+  },
+  [FabricTypeVanilla.Sequin]: {
+    shader: "$defaultFabricShader",
+    color: "#ffffffff",
+    colors: {
+      _SpecularColor: "#ffffffff",
+    },
+    floats: {
+      _ReflectionStrength: 1,
+      _DetailNormalStrength: 1,
+      _Smoothness: 1,
+    },
   },
 };
 
@@ -67,7 +96,6 @@ export const getDefaultOpaqueMaterialProperties = (fabricType: FabricType) => {
   return (
     DEFAULT_OPAQUE_MATERIAL_PROPERTIES[fabricType] ?? {
       shader: "$defaultFabricShader",
-      mainTextureScale: [12.0, 12.0],
       color: "#ffffff",
     }
   );

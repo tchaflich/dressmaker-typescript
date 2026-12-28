@@ -1,27 +1,28 @@
+import AdmZip from "adm-zip";
 import chalk from "chalk";
+import Color from "color";
+import lodash from "lodash";
 import { mkdirSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
-import { colorFabricProperties } from "./colorFabricProperties.ts";
-import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
+import { getAllColors } from "../common/getAllColors.ts";
 import { getDefaultFabricTags } from "../common/referenceData/defaultFabricTags.ts";
-import { nameToId } from "../common/utilityFunctions/nameToId.ts";
-import { getBaseFabricPrice } from "../common/referenceData/fabricPrice.ts";
 import {
   getDefaultBaseFabric,
   getDefaultOpaqueMaterialProperties,
 } from "../common/referenceData/fabricDefaultValues.ts";
+import { getBaseFabricPrice } from "../common/referenceData/fabricPrice.ts";
+import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
+import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
 import {
   Fabric,
   ModLoaderJSON,
 } from "../common/referenceData/ModLoaderJSON.ts";
-import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
-import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
-import { getAllColors } from "../common/getAllColors.ts";
-import lodash from "lodash";
-import { writeFile } from "node:fs/promises";
-import AdmZip from "adm-zip";
 import { BBCodeTable } from "../common/utilityFunctions/BBCodeTable.ts";
-import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
+import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
+import { nameToId } from "../common/utilityFunctions/nameToId.ts";
+import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
+import { colorFabricProperties } from "./colorFabricProperties.ts";
 
 const BUILD_LOCATION = "build/solids";
 
@@ -39,6 +40,8 @@ const fabricTypes: FabricTypeVanilla[] = [
   FabricTypeVanilla.Wool,
   FabricTypeVanilla.Silk,
   FabricTypeVanilla.Velvet,
+  FabricTypeVanilla.Lace,
+  FabricTypeVanilla.Sequin,
 ];
 
 if (colorFabricProperties.length !== getAllColors().length) {
@@ -74,6 +77,24 @@ fabricTypes.forEach((fabricType, index) => {
         ...tags,
       }),
     };
+
+    if (fabricType === FabricTypeVanilla.Burlap) {
+      fabric.texture = "burlap-bleached.png";
+      fabric.material.mainTextureScale = [1.5, 1.5];
+    } else if (fabricType === FabricTypeVanilla.Lace) {
+      fabric.material.colors._SpecularColor = Color(color.code)
+        .lighten(0.1)
+        .hex();
+      fabric.material.floats._Smoothness =
+        0.1 + Color(color.code).luminosity() * 0.25;
+    } else if (fabricType === FabricTypeVanilla.Sequin) {
+      fabric.material.color = Color(color.code).darken(0.0).alpha(1).hexa();
+      fabric.material.colors._SpecularColor = Color(color.code)
+        .lighten(0.7)
+        .alpha(1)
+        .hexa();
+    }
+
     table.addFabric(fabric);
   });
 
@@ -90,13 +111,13 @@ fabricTypes.forEach((fabricType, index) => {
   }
 
   const vanillaJSON: ModLoaderJSON = {
-    id: `alsciaucat-solids-${fabricType}`,
+    id: `alsciaucat-solids-${nameToId(fabricType)}`,
     name: `Alsciaucat's Solid Fabrics - ${fabricType}`,
     author: "alsciaucat",
     version: "0.1.0",
-    description: `A collection of solid ${fabricType} fabrics in my color palette.`,
-    banner: "",
-    icon: "",
+    description: `A collection of solid ${fabricType} fabrics in my ${colorFabricProperties.length}-color palette.`,
+    banner: "pack-banner.png",
+    icon: "icon.png",
     fabrics: table.getOnlyVanillaFabrics(),
   };
 
@@ -108,7 +129,8 @@ fabricTypes.forEach((fabricType, index) => {
 
   const archive = new AdmZip();
   archive.addFile("mod.json", JSON.stringify(vanillaJSON, null, 2));
-  // todo: add pack banner and icon
+  archive.addLocalFolder(`${import.meta.dirname}/assets`, "");
+
   archive.writeZip(ZIP_FILE_LOCATION);
 
   const bbcode = new BBCodeTable<Fabric>();

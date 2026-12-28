@@ -26,8 +26,10 @@ import { FabricColor } from "./referenceData/FabricColor.ts";
 
 /**
  * A single color and its associated properties.
+ * Properties should be related to the color itself, not any in-game instantiation
+ * So no fabric properties, tags, etc
  */
-export type Color = {
+export type PaletteColor = {
   /**
    * Must be unique amongst colors
    * DO NOT CHANGE ONCE MODS ARE UP - it will break the fabrics!
@@ -61,28 +63,28 @@ export type Color = {
 
 // black, white, and grey
 
-export const Shadow: Color = {
+export const Shadow: PaletteColor = {
   code: "#141618",
   colorCategory: FabricColor.Black,
   name: "Shadow",
   id: "shadow",
 };
 
-export const DavyGrey: Color = {
+export const DavyGrey: PaletteColor = {
   code: "#4F5459",
   name: "Davy's Grey",
   colorCategory: FabricColor.Grey,
   id: "davys-grey",
 };
 
-export const RainyDay: Color = {
+export const RainyDay: PaletteColor = {
   code: "#576f84",
   colorCategory: FabricColor.Grey,
   name: "Rainy Day",
   id: "rainy-day",
 };
 
-export const Cream: Color = {
+export const Cream: PaletteColor = {
   code: "#e6e5d0",
   colorCategory: FabricColor.White,
   name: "Cream",
@@ -91,36 +93,36 @@ export const Cream: Color = {
 
 // red & pink
 
-export const Garnet: Color = {
+export const Garnet: PaletteColor = {
   code: "#4A0404",
   colorCategory: FabricColor.Red,
   name: "Garnet",
   id: "garnet",
 };
 
-export const PersianRed: Color = {
+export const PersianRed: PaletteColor = {
   code: "#cc3131",
   colorCategory: FabricColor.Red,
   name: "Persian Red", // colorKit
   id: "persian-red",
 };
 
-export const CarnationPink: Color = {
+export const CarnationPink: PaletteColor = {
   code: "#FFACC2",
-  name: "Carnation", // wikipedia
+  name: "Carnation Pink", // wikipedia
   colorCategory: FabricColor.Pink,
   id: "carnation-pink",
 };
 
-export const PeachBud: Color = {
+export const PeachBud: PaletteColor = {
   code: "#fdb2ab",
   name: "Peach Bud", // colorKit
   colorCategory: FabricColor.Pink,
   id: "peach-bud",
 };
 
-export const Sappanwood: Color = {
-  code: "#9E3B33",
+export const Sappanwood: PaletteColor = {
+  code: "#893435",
   name: "Sappanwood",
   colorCategory: FabricColor.Red,
   id: "sappanwood",
@@ -135,28 +137,28 @@ export const Pomegranate = {
 
 // purple
 
-export const DustyViolet: Color = {
+export const DustyViolet: PaletteColor = {
   code: "#b090c7",
   name: "Dusty Violet",
   colorCategory: FabricColor.Purple,
   id: "dusty-violet",
 };
 
-export const Murasaki: Color = {
+export const MurasakiPurple: PaletteColor = {
   code: "#4f284b",
-  name: "Murasaki",
+  name: "Murasaki Purple",
   colorCategory: FabricColor.Purple,
   id: "murasaki",
 };
 
-export const Raisin: Color = {
+export const Raisin: PaletteColor = {
   code: "#6A4E6E",
   name: "Raisin",
   colorCategory: FabricColor.Purple,
   id: "raisin",
 };
 
-export const AnilinePurple: Color = {
+export const AnilinePurple: PaletteColor = {
   code: "#8D029B",
   name: "Aniline Purple", // https://en.wikipedia.org/wiki/Mauveine
   colorCategory: FabricColor.Purple,
@@ -165,28 +167,28 @@ export const AnilinePurple: Color = {
 
 // blue
 
-export const AbyssalBlue: Color = {
+export const AbyssalBlue: PaletteColor = {
   code: "#142349",
   colorCategory: FabricColor.Blue,
   name: "Abyssal Blue", // original
   id: "abyssal-blue",
 };
 
-export const DeepIndigo: Color = {
+export const DeepIndigo: PaletteColor = {
   code: "#23395B",
   name: "Deep Indigo",
   colorCategory: FabricColor.Blue,
   id: "deep-indigo",
 };
 
-export const Cobalt: Color = {
+export const Cobalt: PaletteColor = {
   code: "#0047AB",
   name: "Cobalt",
   colorCategory: FabricColor.Blue,
   id: "cobalt",
 };
 
-export const WoadSky: Color = {
+export const WoadSky: PaletteColor = {
   code: "#6D8EAD",
   colorCategory: FabricColor.Blue,
   name: "Woad Sky",
@@ -196,14 +198,14 @@ export const WoadSky: Color = {
 // cyan & teal
 // "is it blue or green? i don't know. thats scary."
 
-export const Verdigris: Color = {
+export const Verdigris: PaletteColor = {
   code: "#43B3AE",
   name: "Verdigris",
   colorCategory: FabricColor.Green,
   id: "verdigris",
 };
 
-export const SeaFoam: Color = {
+export const SeaFoam: PaletteColor = {
   code: "#79bcc2",
   name: "Sea Foam", // risograph colors
   colorCategory: FabricColor.Blue,
@@ -212,28 +214,28 @@ export const SeaFoam: Color = {
 
 // green
 
-export const DarkPine: Color = {
+export const DarkPine: PaletteColor = {
   code: "#043d38",
   colorCategory: FabricColor.Green,
   name: "Dark Pine", // original
   id: "dark-pine",
 };
 
-export const Terrestrial: Color = {
+export const Terrestrial: PaletteColor = {
   code: "#256b4f",
   colorCategory: FabricColor.Green,
   name: "Terrestrial", // short names
   id: "terrestrial",
 };
 
-export const Artichoke: Color = {
+export const Artichoke: PaletteColor = {
   code: "#44624a",
   colorCategory: FabricColor.Green,
   name: "Artichoke",
   id: "artichoke",
 };
 
-export const GreenTea: Color = {
+export const GreenTea: PaletteColor = {
   code: "#96ae9a",
   colorCategory: FabricColor.Green,
   name: "Green Tea",
@@ -248,21 +250,21 @@ export const GreenTea: Color = {
 
 // yellow & orange
 
-export const Saffron: Color = {
+export const Saffron: PaletteColor = {
   code: "#eec82f",
   colorCategory: FabricColor.Yellow,
   name: "Saffron",
   id: "saffron",
 };
 
-export const Pumpkin: Color = {
+export const Pumpkin: PaletteColor = {
   code: "#FF7518",
   colorCategory: FabricColor.Orange,
   name: "Pumpkin",
   id: "pumpkin",
 };
 
-export const Sunlight: Color = {
+export const Sunlight: PaletteColor = {
   code: "#ebcd95",
   colorCategory: FabricColor.Yellow,
   name: "Sunlight",
@@ -279,21 +281,21 @@ export const Sunlight: Color = {
 
 // brown
 
-export const RootBeer: Color = {
+export const RootBeer: PaletteColor = {
   code: "#3a130a",
   colorCategory: FabricColor.Brown,
   name: "Root Beer", // original name
   id: "root-beer",
 };
 
-export const Cappuccino: Color = {
+export const Cappuccino: PaletteColor = {
   code: "#72554b",
   colorCategory: FabricColor.Brown,
   name: "Cappuccino",
   id: "cappuccino",
 };
 
-export const Oatmeal: Color = {
+export const Oatmeal: PaletteColor = {
   code: "#bb9e7c",
   colorCategory: FabricColor.Brown,
   name: "Oatmeal",

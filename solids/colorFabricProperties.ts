@@ -5,7 +5,7 @@ import {
   Cappuccino,
   CarnationPink,
   Cobalt,
-  Color,
+  PaletteColor,
   Cream,
   DarkPine,
   DavyGrey,
@@ -13,7 +13,7 @@ import {
   DustyViolet,
   Garnet,
   GreenTea,
-  Murasaki,
+  MurasakiPurple,
   Oatmeal,
   PeachBud,
   PersianRed,
@@ -35,7 +35,7 @@ import { TagMap } from "../common/referenceData/defaultFabricTags.ts";
 import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
 
 type SolidColorFabricStuff = {
-  color: Color;
+  color: PaletteColor;
   tags?: TagMap;
   unlockLevel: number;
 };
@@ -147,7 +147,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
     unlockLevel: 3,
   },
   {
-    color: Murasaki,
+    color: MurasakiPurple,
     tags: {
       [FabricTagVanilla.Elegant]: 10,
       [FabricTagVanilla.Gothic]: 10,

@@ -1,7 +1,7 @@
 import lodash from "lodash";
 import * as colors from "./colorPalette.ts";
 
-const isColor = (maybe: object): maybe is colors.Color => {
+const isColor = (maybe: object): maybe is colors.PaletteColor => {
   // quack quack
   return Boolean(
     "id" in maybe &&
@@ -15,6 +15,6 @@ const isColor = (maybe: object): maybe is colors.Color => {
   );
 };
 
-export const getAllColors = (): colors.Color[] => {
+export const getAllColors = (): colors.PaletteColor[] => {
   return lodash.values(colors).filter(isColor);
 };
