@@ -1,7 +1,6 @@
+import { TagMap } from "../referenceData/defaultFabricTags.ts";
 import { FabricTag } from "../referenceData/FabricTag.ts";
 import { TagWeightsItem } from "../referenceData/ModLoaderJSON.ts";
-
-export type TagMap = Partial<Record<FabricTag, number>>;
 
 const STYLES_EXPANDED_PREFIX = "stylesexpanded.";
 
