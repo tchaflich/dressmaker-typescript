@@ -15,3 +15,5 @@ Alsciaucat's Dressmaker Mod Generator Scripts
 ---
 
 [![1/6 Artisanal | Vibescale](https://vibescale.github.io/badge/1.svg)](https://vibescale.github.io/#1)
+
+I do this for fun in my free time.
