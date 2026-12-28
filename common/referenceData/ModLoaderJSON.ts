@@ -1,5 +1,6 @@
 import { FabricColor } from "./FabricColor.ts";
 import { FabricTag } from "./FabricTag.ts";
+import { FabricType } from "./FabricType.ts";
 
 export type TagWeightsItem = {
   /**
@@ -19,15 +20,16 @@ export type TagWeightsItem = {
 export type FabricMaterialProperties = {
   /**
    * @example "$defaultFabricShader"
+   * @default "$defaultFabricShader"
    */
   shader: string;
 
   /**
    * mysterious things live in here
    */
-  floats: object;
+  floats?: object;
 
-  mainTextureScale: [number, number];
+  mainTextureScale?: [number, number];
   color: string;
 };
 
@@ -65,7 +67,7 @@ export type Fabric = {
    * PNG image for texture
    * @example kitty-print-cotton.png
    */
-  texture: string;
+  texture?: string;
 
   /**
    * Fabric code from the base game to base properties on
@@ -73,6 +75,13 @@ export type Fabric = {
    * @example CottonWhite
    */
   baseFabric: string;
+
+  /**
+   * What it is
+   * @example Cotton
+   * @example stylesexpanded.Leather
+   */
+  fabricType: FabricType;
 
   /**
    * In-game color tags
