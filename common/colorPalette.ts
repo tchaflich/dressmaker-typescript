@@ -5,8 +5,9 @@ import { FabricColor } from "./referenceData/FabricColor.ts";
  *
  * Color names
  * - don't name the same as vanilla fabric names
- * - don't be too modern or use pop culture references
+ * - avoid names that other popular creators use, if possible
  * - grey is spelled with an E
+ * - don't be too modern or use pop culture references
  * - names based on real places (Paris Green, Persian Red) are strongly discouraged
  * - names based on real people (Scheele's Green) are ok but on thin ice
  *
@@ -14,9 +15,10 @@ import { FabricColor } from "./referenceData/FabricColor.ts";
  * - aniline & semi-modern dye colors are OK
  * - don't pick something that's visually indistinct from vanilla
  * - colors should be obviously different from one another as well
+ * - avoid the exact same colors as other popular creators, if possible
  *
  * Color families
- * - Balance bright and dark colors
+ * - Balance bright and moody colors
  * - Don't load too many colors into one family
  * - For cyan & teal, use GB values to determine which color tag it gets
  * - if you can't tell what family a color belongs to, use the hex code to judge
@@ -107,9 +109,9 @@ export const Sappanwood: Color = {
   colorCategory: FabricColor.Red,
 };
 
-export const Berry = {
-  code: "#b23e4f",
-  name: "Berry",
+export const Pomegranate = {
+  code: "#b53d45",
+  name: "Pomegranate",
   colorCategory: FabricColor.Red,
 };
 
