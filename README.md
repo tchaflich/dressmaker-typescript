@@ -1,6 +1,8 @@
-Alsciaucat's Dressmaker Mod Generator Scripts
+# Alsciaucat's Dressmaker Mod Generator Scripts
 
-(todo)
+---
+
+This is a series of scripts that I use to generate my mod library for the game Dressmaker.
 
 ---
 
