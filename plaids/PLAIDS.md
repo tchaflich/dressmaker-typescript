@@ -2,7 +2,7 @@ For the purposes of this mod, to simplify the nomenclature:
 
 _Plaid_ is an umbrella term referring to any fabric where the pattern is made from the pre-dyed non-variegated warp and weft threads, and not from any post-weave dyeing. The following categories are all types of plaid.
 
-A _Tartan_ is a registered Scottish pattern, typically but not necessarily belonging to an organization or clan. These always use a balanced 2x2 twill weave and are always done in wool. The warp and weft are always identical, and the pattern tends to be mirrored before it is repeated. These tend to be registered in [The Scottish Register of Tartans](https://www.tartanregister.gov.uk/index), but can be original patterns or alternate colorways.
+A _Tartan_ is a registered Scottish pattern, typically but not necessarily belonging to an organization or clan. These tend to use a balanced 2x2 twill weave and are always done in wool. The warp and weft are always identical, and the pattern tends to be mirrored before it is repeated. These tend to be registered in [The Scottish Register of Tartans](https://www.tartanregister.gov.uk/index), but can be original patterns or alternate colorways.
 
 A _Check_ (including Gingham/Vichy Check) is a pattern consisting of an even number of equally-wide stripes. The warp and weft tend to be identical, but could be mirrored. Small stripes of separation are permitted in this category (as in Masu-Koushi check, a traditional pattern of Matsusaka City, Japan). These are often, but not necessarily, done in a tabby 1x1 weave. Small-scale patterns like Glen Check or houndstooth do _not_ fall into this category.
 
