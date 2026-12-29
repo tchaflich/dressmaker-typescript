@@ -90,7 +90,7 @@ export const CandyMadras: Plaid = {
     [FabricTagVanilla.Eclectic]: 50,
     [FabricTagStylesExpanded.Indian]: 80,
   },
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 100,
   },
@@ -170,7 +170,7 @@ export const MarketMadras: Plaid = {
     [FabricTagStylesExpanded.Indian]: 80,
     [FabricTagVanilla.Eclectic]: 50,
   },
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 100,
   },

@@ -63,7 +63,7 @@ export const BlackWatchTartan: Plaid = {
   scale: 3,
   unlockLevel: 10,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
 };
 
 // clan tartan (Carmichael)
@@ -87,7 +87,7 @@ export const CarmichaelTartan: Plaid = {
   scale: 6,
   unlockLevel: 3,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
 };
 
 // clan tartan (Lindsay) though frequently worn as open
@@ -122,7 +122,7 @@ export const LindsayTartan: Plaid = {
     [FabricTagVanilla.Elaborate]: 25,
   },
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
 };
 
 // fashion tartan, mostly worn by dancers
@@ -153,7 +153,7 @@ export const AngleBlueTartan: Plaid = {
   scale: 10,
   unlockLevel: 18,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
 };
 
 // clan dress tartan, aka "loud macleod"
@@ -179,7 +179,7 @@ export const MacLeodTartan: Plaid = {
     [FabricTagVanilla.Elaborate]: 10,
   },
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
 };
 
 // W78 B6 K12 Y6 K6 W6 K6 G16 R10 K6 R6 W6
@@ -212,7 +212,7 @@ export const RoyalStewartDress: Plaid = {
   weftSameAsWarp: true,
   name: "Royal Stewart Dress Tartan",
   colors: [FabricColor.White, FabricColor.Red],
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
   unlockLevel: 11,
   scale: 8,
   postProcessing: {
@@ -248,7 +248,7 @@ export const BlueberryPlaid: Plaid = {
     [FabricTagVanilla.Glamour]: 25,
   },
   weavePattern: WEAVE_PATTERN_PLAIN, // to prevent moire
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
   postProcessing: {
     blurStrength: 50,
   },
@@ -276,7 +276,7 @@ export const OatberryPlaid: Plaid = {
     [FabricTagVanilla.Glamour]: 25,
   },
   weavePattern: WEAVE_PATTERN_PLAIN, // to prevent moire
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
   postProcessing: {
     blurStrength: 50,
   },

@@ -37,7 +37,7 @@ export const BuffaloCheck: Plaid = {
   },
   unlockLevel: 1,
   scale: 20,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 10,
   },
@@ -62,7 +62,7 @@ export const AutumnCheck: Plaid = {
     [FabricTagVanilla.Playful]: 50,
     [FabricTagStylesExpanded.Autumn]: 80,
   },
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 10,
   },
@@ -84,7 +84,7 @@ export const MasuKoushiCheck: Plaid = {
   tags: {
     [FabricTagStylesExpanded.Asian]: 50,
   },
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 50,
   },
@@ -100,7 +100,7 @@ export const DustyVioletGingham: Plaid = {
   colors: [FabricColor.Purple],
   unlockLevel: 9,
   weavePattern: WEAVE_PATTERN_PLAIN,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   scale: 20,
   tags: {
     [FabricTagVanilla.Casual]: 80,
@@ -124,7 +124,7 @@ export const OatmealRaisinCheck: Plaid = {
   },
   unlockLevel: 1,
   scale: 20,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 10,
   },

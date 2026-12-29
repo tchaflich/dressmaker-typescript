@@ -11,7 +11,7 @@ import Color from "color";
  *  ['#0000FF', '#000000', '#000000'],
  * ]
  */
-type ColorArray = Array<Array<string>>;
+export type ColorArray = Array<Array<string>>;
 
 /**
  * Converts an array of strings to a four-channel (RGBA) buffer.

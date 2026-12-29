@@ -12,6 +12,7 @@ export type PlaidStripe = {
 type PostProcessing = unknown; // temporary until image making returns
 
 export type Plaid = {
+  // todo: add unique ID?
   name: string;
   unlockLevel: number; // [0-50]
   scale: number; // small number = bigger scale
@@ -19,7 +20,7 @@ export type Plaid = {
   tags?: Partial<Record<FabricTag, number>>;
   warp: Array<PlaidStripe>; // longways (left-right on the roll)
   weavePattern?: WeavePattern;
-  fabrics: FabricTypeVanilla[];
+  fabricType: FabricTypeVanilla;
   postProcessing?: Partial<PostProcessing>;
 } & (
   | {
@@ -31,3 +32,11 @@ export type Plaid = {
       weftSameAsWarp: true;
     }
 );
+
+export const isPlaid = (maybe: object): maybe is Plaid => {
+  return Boolean(
+    "warp" in maybe &&
+    maybe.warp &&
+    ("weft" in maybe || "weftSameAsWarp" in maybe),
+  );
+};

@@ -41,7 +41,7 @@ export const SpringTattersall: Plaid = {
     [FabricTagVanilla.Professional]: 10,
   },
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
 };
 
 export const HollyTattersall: Plaid = {
@@ -60,7 +60,7 @@ export const HollyTattersall: Plaid = {
     [FabricTagStylesExpanded.Winter]: 25,
   },
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
 };
 
 // not really complex enough to be considered "a design"
@@ -80,7 +80,7 @@ export const MonochromeWindowpanePlaid: Plaid = {
   ],
   weftSameAsWarp: true,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
 };
 
 // trans rights
@@ -105,7 +105,7 @@ export const BubblegumPlaid: Plaid = {
   unlockLevel: 20,
   scale: 10,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   tags: {
     [FabricTagVanilla.Romantic]: 25,
   },
@@ -145,7 +145,7 @@ export const DarkPinkPlaid: Plaid = {
     [FabricTagStylesExpanded.Modern]: 25,
   },
   weavePattern: WEAVE_PATTERN_PLAIN,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
   postProcessing: {
     blurStrength: 50,
   },
@@ -174,7 +174,7 @@ export const PunkPlaid: Plaid = {
     [FabricTagStylesExpanded.Punk]: 10,
   },
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
 };
 
 export const AfternoonTeaPlaid: Plaid = {
@@ -195,7 +195,7 @@ export const AfternoonTeaPlaid: Plaid = {
     { size: 8, color: Oatmeal },
   ],
   name: "Afternoon Tea Plaid",
-  fabrics: [FabricTypeVanilla.Wool],
+  fabricType: FabricTypeVanilla.Wool,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
   tags: {
     [FabricTagVanilla.Casual]: 50,
@@ -225,5 +225,5 @@ export const BiscuitPlaid: Plaid = {
   colors: [FabricColor.Brown],
   unlockLevel: 11,
   scale: 10,
-  fabrics: [FabricTypeVanilla.Cotton],
+  fabricType: FabricTypeVanilla.Cotton,
 };
