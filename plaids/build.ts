@@ -1,8 +1,196 @@
+import AdmZip from "adm-zip";
 import chalk from "chalk";
+import lodash from "lodash";
 import { mkdirSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
+import sharp from "sharp";
+import { getDefaultFabricTags } from "../common/referenceData/defaultFabricTags.ts";
+import {
+  getDefaultBaseFabric,
+  getDefaultOpaqueMaterialProperties,
+} from "../common/referenceData/fabricDefaultValues.ts";
+import { getBaseFabricPrice } from "../common/referenceData/fabricPrice.ts";
+import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
+import {
+  Fabric,
+  ModLoaderJSON,
+} from "../common/referenceData/ModLoaderJSON.ts";
+import { BBCodeTable } from "../common/utilityFunctions/BBCodeTable.ts";
+import { colorArrayToBuffer } from "../common/utilityFunctions/colorArrayToBuffer.ts";
+import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
+import { nameToId } from "../common/utilityFunctions/nameToId.ts";
+import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
+import * as checks from "./checkAndGinghamDefinitions.ts";
+import * as fashion from "./fashionPlaidDefinitions.ts";
+import * as madras from "./madrasDefinitions.ts";
+import { isPlaid, Plaid } from "./PlaidDefinition.ts";
+import { plaidToColorArray } from "./plaidToColorArray.ts";
+import * as tartans from "./tartanDefinitions.ts";
 
-rimrafSync("build/plaids");
-mkdirSync("build/plaids", { recursive: true });
+const BUILD_LOCATION = "build/plaids";
+const VERSION = "0.1.0";
+
+rimrafSync(BUILD_LOCATION);
+mkdirSync(BUILD_LOCATION, { recursive: true });
 
 console.log(chalk.bold.blue("Building Plaids"));
+
+const sections: Array<{
+  id: string;
+  name: string;
+  fabrics: Array<Plaid>;
+}> = [
+  {
+    id: "tartans",
+    name: "Tartan",
+    fabrics: lodash.values(tartans).filter(isPlaid),
+  },
+  {
+    id: "checks",
+    name: "Checks & Gingham",
+    fabrics: lodash.values(checks).filter(isPlaid),
+  },
+  {
+    id: "madras",
+    name: "Madras",
+    fabrics: lodash.values(madras).filter(isPlaid),
+  },
+  {
+    id: "fashion",
+    name: "Fashion Plaid",
+    fabrics: lodash.values(fashion).filter(isPlaid),
+  },
+];
+
+sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
+  console.log(
+    `Creating ${chalk.green(fabrics.length)} ${chalk.cyan(sectionName)} fabrics`,
+  );
+
+  mkdirSync(`${BUILD_LOCATION}/${sectionID}-img`, { recursive: true });
+
+  const table = new FabricTable();
+  const imagePromises: Array<Promise<unknown>> = [];
+
+  fabrics.forEach((plaid) => {
+    const id = nameToId(plaid.name);
+    const colorArray = plaidToColorArray(plaid);
+    const { buffer, width, height } = colorArrayToBuffer(colorArray);
+
+    const img = sharp(buffer, {
+      raw: {
+        width,
+        height,
+        channels: 4,
+      },
+    });
+
+    imagePromises.push(
+      img.png().toFile(`${BUILD_LOCATION}/${sectionID}-img/${id}.png`),
+    );
+
+    const fabric: Fabric = {
+      id,
+      name: plaid.name,
+      colors: plaid.colors,
+      unlockLevel: plaid.unlockLevel,
+      cost: getBaseFabricPrice(plaid.fabricType),
+      baseFabric: getDefaultBaseFabric(plaid.fabricType),
+      fabricType: plaid.fabricType,
+      tagWeights: tagMapToWeightsList({
+        [FabricTagVanilla.Patterned]: 100,
+        ...getDefaultFabricTags(plaid.fabricType),
+        ...plaid.tags,
+      }),
+      texture: `img/${id}.png`,
+      material: {
+        ...getDefaultOpaqueMaterialProperties(plaid.fabricType),
+        mainTextureScale: [plaid.scale, plaid.scale],
+      },
+    };
+    table.addFabric(fabric);
+  });
+
+  const vanillaModJSON: ModLoaderJSON = {
+    id: `alsciaucat-plaids-${sectionID}`,
+    name: `Alsciaucat's Plaids - ${sectionName}`,
+    author: "alsciaucat",
+    version: "0.1.0",
+    description: `A collection of ${sectionName} fabrics`,
+    banner: "pack-banner.png",
+    icon: "icon.png",
+    fabrics: table.getOnlyVanillaFabrics(),
+  };
+  const stylesExpandedModJSON: ModLoaderJSON = {
+    id: `alsciaucat-plaids-${sectionID}`,
+    name: `Alsciaucat's Plaids - ${sectionName} - Styles Expanded Edition`,
+    author: "alsciaucat",
+    version: "0.1.0",
+    description: `A collection of ${sectionName} fabrics. Includes Styles Expanded tags!`,
+    banner: "pack-banner.png",
+    icon: "icon.png",
+    fabrics: table.getAllFabrics(),
+  };
+
+  writeFile(
+    `${BUILD_LOCATION}/${sectionID}-vanilla.json`,
+    JSON.stringify(vanillaModJSON, null, 2),
+  );
+  writeFile(
+    `${BUILD_LOCATION}/${sectionID}-se.json`,
+    JSON.stringify(stylesExpandedModJSON, null, 2),
+  );
+
+  const bbcode = new BBCodeTable<Fabric>();
+  bbcode.setRows(table.getAllFabrics());
+  bbcode.setColumns([
+    { header: "Name", getFromRow: (row: Fabric) => row.name },
+    { header: "Cost", getFromRow: (row: Fabric) => row.cost },
+    {
+      header: "Unlock Level",
+      getFromRow: (row: Fabric) =>
+        BBCodeTable.formatUnlockLevel(row.unlockLevel),
+    },
+    {
+      header: "Tags",
+      getFromRow: (row: Fabric) =>
+        row.tagWeights
+          .map(({ tag, weight }) => BBCodeTable.formatTag(tag, weight))
+          .join(", "),
+    },
+  ]);
+  bbcode.sortRows((a, b) => {
+    if (a.unlockLevel !== b.unlockLevel) {
+      return a.unlockLevel - b.unlockLevel;
+    }
+    return a.name < b.name ? -1 : 1;
+  });
+  writeFile(`${BUILD_LOCATION}/${sectionID}.bbcode`, bbcode.printTable());
+
+  Promise.all(imagePromises).then(() => {
+    const baseArchive = new AdmZip();
+    baseArchive.addLocalFolder(`${BUILD_LOCATION}/${sectionID}-img`, "img");
+    baseArchive.addLocalFile("assets/placeholder-icon.png", "", "icon.png");
+    baseArchive.addLocalFile(
+      "assets/placeholder-pack-banner.png",
+      "",
+      "pack-banner.png",
+    );
+
+    const vanillaArchive = new AdmZip(baseArchive.toBuffer());
+    vanillaArchive.addFile("mod.json", JSON.stringify(vanillaModJSON));
+    vanillaArchive.writeZip(
+      `${BUILD_LOCATION}/alsciaucat-plaids-${sectionID}-${VERSION}.zip`,
+    );
+
+    const stylesExpandedArchive = new AdmZip(baseArchive.toBuffer());
+    stylesExpandedArchive.addFile(
+      "mod.json",
+      JSON.stringify(stylesExpandedModJSON),
+    );
+    stylesExpandedArchive.writeZip(
+      `${BUILD_LOCATION}/alsciaucat-plaids-${sectionID}-styles-expanded-${VERSION}.zip`,
+    );
+  });
+});
