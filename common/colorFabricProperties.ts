@@ -168,7 +168,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Elaborate]: 10,
       [FabricTagVanilla.Glamour]: 80,
     },
-    unlockLevel: 5,
+    unlockLevel: 1, // IDEAL FUNERAL GARB
   },
   {
     color: AbyssalBlue,

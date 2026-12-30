@@ -34,8 +34,8 @@ console.log(chalk.bold.blue("Building Solids"));
 const VERSION = "0.1.0";
 
 const fabricTypes: FabricTypeVanilla[] = [
-  FabricTypeVanilla.Burlap,
   FabricTypeVanilla.Cotton,
+  FabricTypeVanilla.Burlap,
   FabricTypeVanilla.Linen,
   FabricTypeVanilla.Wool,
   FabricTypeVanilla.Silk,
