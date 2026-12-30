@@ -1,16 +1,7 @@
 import lodash from "lodash";
-import {
-  Cream,
-  MurasakiPurple,
-  PaletteColor,
-  PeachBud,
-  Pomegranate,
-  Raisin,
-  Sappanwood,
-} from "../common/colorPalette.ts";
+import { Cream, PaletteColor } from "../common/colorPalette.ts";
 import { PlaidStripe } from "./PlaidDefinition.ts";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const generateMadras = (colors: PaletteColor[], targetSize: number) => {
   const warp: PlaidStripe[] = [];
   const weft: PlaidStripe[] = [];
@@ -72,7 +63,4 @@ const generateMadras = (colors: PaletteColor[], targetSize: number) => {
   });
 };
 
-generateMadras(
-  [Cream, Sappanwood, Pomegranate, PeachBud, MurasakiPurple, Raisin],
-  300,
-);
+generateMadras([Cream], 300);
