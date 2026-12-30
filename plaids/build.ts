@@ -11,7 +11,10 @@ import {
   getDefaultOpaqueMaterialProperties,
 } from "../common/referenceData/fabricDefaultValues.ts";
 import { getBaseFabricPrice } from "../common/referenceData/fabricPrice.ts";
-import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
+import {
+  FabricTagStylesExpanded,
+  FabricTagVanilla,
+} from "../common/referenceData/FabricTag.ts";
 import {
   Fabric,
   ModLoaderJSON,
@@ -19,10 +22,10 @@ import {
 import { BBCodeTable } from "../common/utilityFunctions/BBCodeTable.ts";
 import { colorArrayToBuffer } from "../common/utilityFunctions/colorArrayToBuffer.ts";
 import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
-import { nameToId } from "../common/utilityFunctions/nameToId.ts";
 import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
 import * as checks from "./checkAndGinghamDefinitions.ts";
 import * as fashion from "./fashionPlaidDefinitions.ts";
+import * as grids from "./gridPlaidDefinitions.ts";
 import * as madras from "./madrasDefinitions.ts";
 import { isPlaid, Plaid } from "./PlaidDefinition.ts";
 import { plaidToColorArray } from "./plaidToColorArray.ts";
@@ -61,6 +64,11 @@ const sections: Array<{
     name: "Fashion Plaid",
     fabrics: lodash.values(fashion).filter(isPlaid),
   },
+  {
+    id: "grid",
+    name: "Grid",
+    fabrics: lodash.values(grids).filter(isPlaid),
+  },
 ];
 
 sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
@@ -74,7 +82,7 @@ sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
   const imagePromises: Array<Promise<unknown>> = [];
 
   fabrics.forEach((plaid) => {
-    const id = nameToId(plaid.name);
+    // const id = nameToId(plaid.name);
     const colorArray = plaidToColorArray(plaid);
     const { buffer, width, height } = colorArrayToBuffer(colorArray);
 
@@ -87,11 +95,11 @@ sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
     });
 
     imagePromises.push(
-      img.png().toFile(`${BUILD_LOCATION}/${sectionID}-img/${id}.png`),
+      img.png().toFile(`${BUILD_LOCATION}/${sectionID}-img/${plaid.id}.png`),
     );
 
     const fabric: Fabric = {
-      id,
+      id: plaid.id,
       name: plaid.name,
       colors: plaid.colors,
       unlockLevel: plaid.unlockLevel,
@@ -100,10 +108,11 @@ sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
       fabricType: plaid.fabricType,
       tagWeights: tagMapToWeightsList({
         [FabricTagVanilla.Patterned]: 100,
+        [FabricTagStylesExpanded.Geometric]: 100,
         ...getDefaultFabricTags(plaid.fabricType),
         ...plaid.tags,
       }),
-      texture: `img/${id}.png`,
+      texture: `img/${plaid.id}.png`,
       material: {
         ...getDefaultOpaqueMaterialProperties(plaid.fabricType),
         mainTextureScale: [plaid.scale, plaid.scale],

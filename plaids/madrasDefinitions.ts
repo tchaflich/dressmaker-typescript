@@ -17,9 +17,11 @@ import {
   FabricTagVanilla,
 } from "../common/referenceData/FabricTag.ts";
 import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
+import { ImageProcessType } from "../common/utilityFunctions/imageProcessing.ts";
 import { Plaid } from "./PlaidDefinition.ts";
 
 export const CandyMadras: Plaid = {
+  id: "candy-madras",
   name: "Candy Madras",
   warp: [
     { size: 16, color: SeaFoam },
@@ -91,15 +93,14 @@ export const CandyMadras: Plaid = {
     [FabricTagStylesExpanded.Indian]: 80,
   },
   fabricType: FabricTypeVanilla.Cotton,
-  postProcessing: {
-    blurStrength: 100,
-  },
+  imageProcessing: [{ type: ImageProcessType.Blur, amount: 100 }],
 };
 
 // madras has no fixed pattern, it's all semi-random
 // this one was made with the madras-maker script I wrote
 // I reran it until I got something I liked
 export const MarketMadras: Plaid = {
+  id: "market-madras",
   name: "Market Madras",
   warp: [
     { size: 10, color: Cobalt },
@@ -171,7 +172,5 @@ export const MarketMadras: Plaid = {
     [FabricTagVanilla.Eclectic]: 50,
   },
   fabricType: FabricTypeVanilla.Cotton,
-  postProcessing: {
-    blurStrength: 100,
-  },
+  imageProcessing: [{ type: ImageProcessType.Blur, amount: 100 }],
 };

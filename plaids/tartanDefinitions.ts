@@ -3,9 +3,8 @@ import {
   Cobalt,
   Cream,
   DarkPine,
-  DustyViolet,
+  DeepIndigo,
   Garnet,
-  Oatmeal,
   Pomegranate,
   RainyDay,
   Saffron,
@@ -18,15 +17,14 @@ import {
   FabricTagVanilla,
 } from "../common/referenceData/FabricTag.ts";
 import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
-import {
-  WEAVE_PATTERN_PLAIN,
-  WEAVE_PATTERN_TWILL_2_2,
-} from "../common/utilityFunctions/weavePattern.ts";
+import { ImageProcessType } from "../common/utilityFunctions/imageProcessing.ts";
+import { WEAVE_PATTERN_TWILL_2_2 } from "../common/utilityFunctions/weavePattern.ts";
 import { Plaid } from "./PlaidDefinition.ts";
 
 // originally highland military, but now open/unrestricted
 // B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4
 export const BlackWatchTartan: Plaid = {
+  id: "black-watch-tartan",
   name: "Black Watch Tartan",
   colors: [FabricColor.Green, FabricColor.Blue],
   warp: [
@@ -69,18 +67,19 @@ export const BlackWatchTartan: Plaid = {
 // clan tartan (Carmichael)
 // K/10 G64 B64 R6 B6 Y/6
 export const CarmichaelTartan: Plaid = {
+  id: "carmichael-clan-tartan",
   name: "Carmichael Tartan",
   colors: [FabricColor.Green, FabricColor.Blue],
   warp: [
     { size: 10, color: Shadow },
     { size: 64, color: Terrestrial },
-    { size: 64, color: Cobalt },
+    { size: 64, color: DeepIndigo },
     { size: 6, color: Pomegranate },
-    { size: 6, color: Cobalt },
+    { size: 6, color: DeepIndigo },
     { size: 6, color: Saffron },
-    { size: 6, color: Cobalt },
+    { size: 6, color: DeepIndigo },
     { size: 6, color: Pomegranate },
-    { size: 64, color: Cobalt },
+    { size: 64, color: DeepIndigo },
     { size: 64, color: Terrestrial },
   ],
   weftSameAsWarp: true,
@@ -93,6 +92,7 @@ export const CarmichaelTartan: Plaid = {
 // clan tartan (Lindsay) though frequently worn as open
 // DG40 DB4 DG4 DB4 DG4 DB16 DR48 DB4 DR6
 export const LindsayTartan: Plaid = {
+  id: "lindsay-clan-tartan",
   name: "Lindsay Tartan",
   warp: [
     { size: 40, color: DarkPine },
@@ -128,6 +128,7 @@ export const LindsayTartan: Plaid = {
 // fashion tartan, mostly worn by dancers
 // reconstructed from google images, the sett is restricted
 export const AngleBlueTartan: Plaid = {
+  id: "angle-blue-dance-tartan",
   name: "Angle Blue Tartan",
   warp: [
     { size: 6, color: Cream },
@@ -159,6 +160,7 @@ export const AngleBlueTartan: Plaid = {
 // clan dress tartan, aka "loud macleod"
 // K/32 Y4 K32 Y48 R/4
 export const MacLeodTartan: Plaid = {
+  id: "macleod-clan-tartan",
   name: "MacLeod Tartan",
   warp: [
     { size: 32, color: Shadow },
@@ -183,7 +185,8 @@ export const MacLeodTartan: Plaid = {
 };
 
 // W78 B6 K12 Y6 K6 W6 K6 G16 R10 K6 R6 W6
-export const RoyalStewartDress: Plaid = {
+export const RoyalStewartDressTartan: Plaid = {
+  id: "royal-stewart-dress-tartan",
   warp: [
     { size: 78, color: Cream },
     { size: 6, color: Cobalt },
@@ -215,69 +218,9 @@ export const RoyalStewartDress: Plaid = {
   fabricType: FabricTypeVanilla.Wool,
   unlockLevel: 11,
   scale: 8,
-  postProcessing: {
-    blurStrength: 30,
-  },
+  imageProcessing: [{ type: ImageProcessType.Blur, amount: 30 }],
   tags: {
     [FabricTagVanilla.Elegant]: 25,
     [FabricTagVanilla.Formal]: 80,
-  },
-};
-
-// i can't believe it's not burberry!
-// burberry sett: K24, W24, K24, LT84, R8
-// original colorway
-export const BlueberryPlaid: Plaid = {
-  weftSameAsWarp: true,
-  name: "Blueberry Plaid",
-  warp: [
-    { size: 24, color: AbyssalBlue },
-    { size: 24, color: Cream },
-    { size: 24, color: AbyssalBlue },
-    { size: 84, color: DustyViolet },
-    { size: 8, color: Cobalt },
-    { size: 84, color: DustyViolet },
-    { size: 24, color: AbyssalBlue },
-    { size: 24, color: Cream },
-  ],
-  colors: [FabricColor.Purple],
-  unlockLevel: 15,
-  scale: 5,
-  tags: {
-    [FabricTagVanilla.Elegant]: 50,
-    [FabricTagVanilla.Glamour]: 25,
-  },
-  weavePattern: WEAVE_PATTERN_PLAIN, // to prevent moire
-  fabricType: FabricTypeVanilla.Wool,
-  postProcessing: {
-    blurStrength: 50,
-  },
-};
-
-// this one also definitely isn't burberry
-export const OatberryPlaid: Plaid = {
-  weftSameAsWarp: true,
-  name: "Oatberry Plaid",
-  warp: [
-    { size: 24, color: Shadow },
-    { size: 24, color: Cream },
-    { size: 24, color: Shadow },
-    { size: 84, color: Oatmeal },
-    { size: 8, color: Pomegranate },
-    { size: 84, color: Oatmeal },
-    { size: 24, color: Shadow },
-    { size: 24, color: Cream },
-  ],
-  colors: [FabricColor.Brown],
-  unlockLevel: 15,
-  scale: 5,
-  tags: {
-    [FabricTagVanilla.Elegant]: 50,
-    [FabricTagVanilla.Glamour]: 25,
-  },
-  weavePattern: WEAVE_PATTERN_PLAIN, // to prevent moire
-  fabricType: FabricTypeVanilla.Wool,
-  postProcessing: {
-    blurStrength: 50,
   },
 };

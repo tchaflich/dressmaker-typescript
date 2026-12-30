@@ -1,13 +1,16 @@
 import {
   AbyssalBlue,
+  Cappuccino,
   Cream,
   DustyViolet,
   Oatmeal,
+  PaletteColor,
   Pomegranate,
   Pumpkin,
   RainyDay,
   Raisin,
   RootBeer,
+  Sappanwood,
   Shadow,
 } from "../common/colorPalette.ts";
 import { FabricColor } from "../common/referenceData/FabricColor.ts";
@@ -16,12 +19,45 @@ import {
   FabricTagVanilla,
 } from "../common/referenceData/FabricTag.ts";
 import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
+import { ImageProcessType } from "../common/utilityFunctions/imageProcessing.ts";
 import { WEAVE_PATTERN_PLAIN } from "../common/utilityFunctions/weavePattern.ts";
 import { Plaid } from "./PlaidDefinition.ts";
+
+const VANILLA_GINGHAM_SCALE = 30;
+
+const ginghamRecipe = (
+  colorA: PaletteColor,
+  colorB: PaletteColor,
+): Pick<
+  Plaid,
+  | "colors"
+  | "warp"
+  | "scale"
+  | "fabricType"
+  | "imageProcessing"
+  | "weavePattern"
+> & { weft?: undefined; weftSameAsWarp: true } => {
+  return {
+    colors:
+      colorA.colorCategory === colorB.colorCategory
+        ? [colorA.colorCategory]
+        : [colorA.colorCategory, colorB.colorCategory],
+    warp: [
+      { size: 24, color: colorA },
+      { size: 24, color: colorB },
+    ],
+    weavePattern: WEAVE_PATTERN_PLAIN,
+    weftSameAsWarp: true,
+    scale: VANILLA_GINGHAM_SCALE,
+    fabricType: FabricTypeVanilla.Cotton,
+    imageProcessing: [{ type: ImageProcessType.Blur, amount: 10 }],
+  };
+};
 
 // originally a scottish pattern, but got lumberjack'd into popularity
 // also shows up independently throughout history due to red's popularity as natural dye
 export const BuffaloCheck: Plaid = {
+  id: "buffalo-check",
   name: "Buffalo Check",
   colors: [FabricColor.Black, FabricColor.Red],
   warp: [
@@ -38,14 +74,13 @@ export const BuffaloCheck: Plaid = {
   unlockLevel: 1,
   scale: 20,
   fabricType: FabricTypeVanilla.Cotton,
-  postProcessing: {
-    blurStrength: 10,
-  },
+  imageProcessing: [{ type: ImageProcessType.Blur, amount: 10 }],
 };
 
 // original pattern
 // wanted something that looked like pumpkin spice lattes feel
 export const AutumnCheck: Plaid = {
+  id: "autumn-check",
   name: "Autumn Check",
   colors: [FabricColor.Brown],
   warp: [
@@ -63,13 +98,12 @@ export const AutumnCheck: Plaid = {
     [FabricTagStylesExpanded.Autumn]: 80,
   },
   fabricType: FabricTypeVanilla.Cotton,
-  postProcessing: {
-    blurStrength: 10,
-  },
+  imageProcessing: [{ type: ImageProcessType.Blur, amount: 10 }],
 };
 
 // Matsusaka city pattern 松阪木綿 枡格子
 export const MasuKoushiCheck: Plaid = {
+  id: "masu-koushi-check",
   name: "Masu-Koushi Check",
   warp: [
     { size: 32, color: AbyssalBlue },
@@ -85,47 +119,66 @@ export const MasuKoushiCheck: Plaid = {
     [FabricTagStylesExpanded.Asian]: 50,
   },
   fabricType: FabricTypeVanilla.Cotton,
-  postProcessing: {
-    blurStrength: 50,
-  },
+  imageProcessing: [{ type: ImageProcessType.Blur, amount: 50 }],
 };
 
 export const DustyVioletGingham: Plaid = {
+  id: "dusty-violet-gingham",
   name: "Dusty Violet Gingham",
-  weftSameAsWarp: true,
-  warp: [
-    { size: 24, color: DustyViolet },
-    { size: 24, color: Cream },
-  ],
-  colors: [FabricColor.Purple],
+  ...ginghamRecipe(DustyViolet, Cream),
   unlockLevel: 9,
-  weavePattern: WEAVE_PATTERN_PLAIN,
-  fabricType: FabricTypeVanilla.Cotton,
-  scale: 20,
   tags: {
     [FabricTagVanilla.Casual]: 80,
     [FabricTagVanilla.Cute]: 80,
     [FabricTagVanilla.Daywear]: 80,
     [FabricTagVanilla.Romantic]: 50,
+    [FabricTagVanilla.Simple]: 35,
   },
 };
 
-export const OatmealRaisinCheck: Plaid = {
-  name: "Oatmeal Raisin Check",
-  colors: [FabricColor.Brown, FabricColor.Purple],
-  warp: [
-    { size: 24, color: Oatmeal },
-    { size: 24, color: Raisin },
-  ],
-  weftSameAsWarp: true,
+export const PeanutButterJellyTime: Plaid = {
+  id: "peanut-butter-jelly-plaid",
+  name: "Peanut Butter & Jelly Gingham",
+  unlockLevel: 4,
+  ...ginghamRecipe(Oatmeal, Raisin),
+
+  tags: {
+    [FabricTagVanilla.Workwear]: 80,
+    [FabricTagVanilla.Simple]: 10,
+    [FabricTagVanilla.Eclectic]: 25,
+  },
+};
+
+export const RainyDayGingham: Plaid = {
+  id: "rainy-day-gingham",
+  name: "Rainy Day Gingham",
+  unlockLevel: 2,
+  ...ginghamRecipe(RainyDay, Cream),
+
   tags: {
     [FabricTagVanilla.Workwear]: 80,
     [FabricTagVanilla.Simple]: 10,
   },
-  unlockLevel: 1,
-  scale: 20,
-  fabricType: FabricTypeVanilla.Cotton,
-  postProcessing: {
-    blurStrength: 10,
+};
+
+export const CappuccinoGingham: Plaid = {
+  id: "cappuccino-gingham",
+  name: "Cappuccino Gingham",
+  unlockLevel: 5,
+  ...ginghamRecipe(Cappuccino, Cream),
+  tags: {
+    [FabricTagVanilla.Workwear]: 80,
+    [FabricTagVanilla.Simple]: 10,
+  },
+};
+
+export const SappanwoodGingham: Plaid = {
+  id: "sappanwood-gingham",
+  name: "Sappanwood Gingham",
+  unlockLevel: 6,
+  ...ginghamRecipe(Cream, Sappanwood),
+  tags: {
+    [FabricTagVanilla.Workwear]: 80,
+    [FabricTagVanilla.Simple]: 10,
   },
 };
