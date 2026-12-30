@@ -6,6 +6,8 @@ A _Tartan_ is a registered Scottish pattern, typically but not necessarily belon
 
 A _Check_ (including Gingham/Vichy Check) is a pattern consisting of an even number of equally-wide stripes. The warp and weft tend to be identical, but could be mirrored. Small stripes of separation are permitted in this category (as in Masu-Koushi check, a traditional pattern of Matsusaka City, Japan). These are often, but not necessarily, done in a tabby 1x1 weave. Small-scale patterns like Glen Check or houndstooth do _not_ fall into this category.
 
+A _Grid_ is a set of thin lines on top of a single-colored background, including windowpane plaids and tattersalls.
+
 A _Madras_ is a fabric with many colors in bands of varied size, placed seemingly at random. The warp and weft are not identical. Madras is specifically cotton, and is typically done as plain tabby 1x1 weave. These may have some post-processing to create a "washed" effect where the colors bleed slightly into one another.
 
 A _fashion plaid_ is any plaid that has no special significance and does not fit into any other category. I am aware my naming sense is not good. Feel free to offer suggestions.
