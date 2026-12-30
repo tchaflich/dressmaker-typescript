@@ -30,6 +30,7 @@ import * as madras from "./madrasDefinitions.ts";
 import { isPlaid, Plaid } from "./PlaidDefinition.ts";
 import { plaidToColorArray } from "./plaidToColorArray.ts";
 import * as tartans from "./tartanDefinitions.ts";
+import { processImage } from "../common/utilityFunctions/imageProcessing.ts";
 
 const BUILD_LOCATION = "build/plaids";
 const VERSION = "0.1.0";
@@ -82,7 +83,6 @@ sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
   const imagePromises: Array<Promise<unknown>> = [];
 
   fabrics.forEach((plaid) => {
-    // const id = nameToId(plaid.name);
     const colorArray = plaidToColorArray(plaid);
     const { buffer, width, height } = colorArrayToBuffer(colorArray);
 
@@ -93,6 +93,10 @@ sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
         channels: 4,
       },
     });
+
+    if (plaid.imageProcessing) {
+      processImage(img, plaid.imageProcessing);
+    }
 
     imagePromises.push(
       img.png().toFile(`${BUILD_LOCATION}/${sectionID}-img/${plaid.id}.png`),
