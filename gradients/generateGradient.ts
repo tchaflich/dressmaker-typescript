@@ -39,11 +39,14 @@ export const generateGradient = ({
 
   const start = Color(startColor);
   const end = Color(endColor);
-  const startHue = start.hue();
+  let startHue = start.hue();
   let endHue = end.hue();
-  if (Math.abs(startHue - endHue) > 180) {
-    endHue = endHue - 360;
+  if (startHue - endHue > 180) {
+    endHue = endHue + 360;
+  } else if (endHue - startHue > 180) {
+    startHue = startHue + 360;
   }
+
   return new Array(steps).fill(null).map((_, index) => {
     const ratio = index / (steps - 1);
 

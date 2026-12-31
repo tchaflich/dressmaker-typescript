@@ -42,7 +42,7 @@ describe("generateGradient", () => {
       }),
     ).toEqual(["#000000FF", "#808080FF", "#FFFFFFFF"]);
   });
-  test("takes the short way around a hue path", () => {
+  test("takes the short way around a hue path (forward test)", () => {
     expect(
       generateGradient({
         startColor: "#bb9e7c",
@@ -60,6 +60,26 @@ describe("generateGradient", () => {
       "#7F5976FF",
       "#775374FF",
       "#6A4E6EFF",
+    ]);
+  });
+  test("takes the short way around a hue path (reverse test)", () => {
+    expect(
+      generateGradient({
+        endColor: "#bb9e7c",
+        startColor: "#6A4E6E",
+        steps: 10,
+      }),
+    ).toEqual([
+      "#6A4E6EFF",
+      "#775374FF",
+      "#7F5976FF",
+      "#885E76FF",
+      "#906375FF",
+      "#996872FF",
+      "#A16D6EFF",
+      "#AA7C72FF",
+      "#B28C77FF",
+      "#BB9E7CFF",
     ]);
   });
 });
