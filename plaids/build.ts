@@ -1,7 +1,7 @@
 import AdmZip from "adm-zip";
 import chalk from "chalk";
 import lodash from "lodash";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { rimrafSync } from "rimraf";
 import sharp from "sharp";
@@ -44,166 +44,190 @@ const sections: Array<{
   id: string;
   name: string;
   fabrics: Array<Plaid>;
+  packIcon?: string; // fabric id
 }> = [
   {
     id: "tartans",
     name: "Tartan",
     fabrics: lodash.values(tartans).filter(isPlaid),
+    packIcon: "black-watch-tartan",
   },
   {
     id: "checks",
     name: "Checks & Gingham",
     fabrics: lodash.values(checks).filter(isPlaid),
+    packIcon: "buffalo-check",
   },
   {
     id: "madras",
     name: "Madras",
     fabrics: lodash.values(madras).filter(isPlaid),
+    packIcon: "candy-madras",
   },
   {
     id: "fashion",
     name: "Fashion Plaid",
     fabrics: lodash.values(fashion).filter(isPlaid),
+    packIcon: "blue-berry-plaid",
   },
   {
     id: "grid",
     name: "Grid",
     fabrics: lodash.values(grids).filter(isPlaid),
+    packIcon: "holly-red-green-tattersall",
   },
 ];
 
-sections.forEach(async ({ id: sectionID, name: sectionName, fabrics }) => {
-  console.log(
-    `Creating ${chalk.green(fabrics.length)} ${chalk.cyan(sectionName)} fabrics`,
-  );
+sections.forEach(
+  async ({ id: sectionID, name: sectionName, fabrics, packIcon }) => {
+    console.log(
+      `Creating ${chalk.green(fabrics.length)} ${chalk.cyan(sectionName)} fabrics`,
+    );
 
-  mkdirSync(`${BUILD_LOCATION}/${sectionID}-img`, { recursive: true });
+    mkdirSync(`${BUILD_LOCATION}/${sectionID}-img`, { recursive: true });
 
-  const table = new FabricTable();
-  const imagePromises: Array<Promise<unknown>> = [];
+    const table = new FabricTable();
+    const imagePromises: Array<Promise<unknown>> = [];
 
-  fabrics.forEach((plaid) => {
-    const colorArray = plaidToColorArray(plaid);
-    const { buffer, width, height } = colorArrayToBuffer(colorArray);
+    fabrics.forEach((plaid) => {
+      const colorArray = plaidToColorArray(plaid);
+      const { buffer, width, height } = colorArrayToBuffer(colorArray);
 
-    const img = sharp(buffer, {
-      raw: {
-        width,
-        height,
-        channels: 4,
-      },
+      const img = sharp(buffer, {
+        raw: {
+          width,
+          height,
+          channels: 4,
+        },
+      });
+
+      if (plaid.imageProcessing) {
+        processImage(img, plaid.imageProcessing);
+      }
+
+      imagePromises.push(
+        img.png().toFile(`${BUILD_LOCATION}/${sectionID}-img/${plaid.id}.png`),
+      );
+
+      const fabric: Fabric = {
+        id: plaid.id,
+        name: plaid.name,
+        colors: plaid.colors,
+        unlockLevel: plaid.unlockLevel,
+        cost: getBaseFabricPrice(plaid.fabricType),
+        baseFabric: getDefaultBaseFabric(plaid.fabricType),
+        fabricType: plaid.fabricType,
+        tagWeights: tagMapToWeightsList({
+          [FabricTagVanilla.Patterned]: 100,
+          [FabricTagStylesExpanded.Geometric]: 100,
+          ...getDefaultFabricTags(plaid.fabricType),
+          ...plaid.tags,
+        }),
+        texture: `img/${plaid.id}.png`,
+        material: {
+          ...getDefaultOpaqueMaterialProperties(plaid.fabricType),
+          mainTextureScale: [plaid.scale, plaid.scale],
+        },
+      };
+      table.addFabric(fabric);
     });
 
-    if (plaid.imageProcessing) {
-      processImage(img, plaid.imageProcessing);
-    }
-
-    imagePromises.push(
-      img.png().toFile(`${BUILD_LOCATION}/${sectionID}-img/${plaid.id}.png`),
-    );
-
-    const fabric: Fabric = {
-      id: plaid.id,
-      name: plaid.name,
-      colors: plaid.colors,
-      unlockLevel: plaid.unlockLevel,
-      cost: getBaseFabricPrice(plaid.fabricType),
-      baseFabric: getDefaultBaseFabric(plaid.fabricType),
-      fabricType: plaid.fabricType,
-      tagWeights: tagMapToWeightsList({
-        [FabricTagVanilla.Patterned]: 100,
-        [FabricTagStylesExpanded.Geometric]: 100,
-        ...getDefaultFabricTags(plaid.fabricType),
-        ...plaid.tags,
-      }),
-      texture: `img/${plaid.id}.png`,
-      material: {
-        ...getDefaultOpaqueMaterialProperties(plaid.fabricType),
-        mainTextureScale: [plaid.scale, plaid.scale],
-      },
+    const vanillaModJSON: ModLoaderJSON = {
+      id: `alsciaucat-plaids-${sectionID}`,
+      name: `Alsciaucat's Plaids - ${sectionName}`,
+      author: "alsciaucat",
+      version: "0.1.0",
+      description: `A collection of ${sectionName} fabrics`,
+      banner: "pack-banner.png",
+      icon: "icon.png",
+      fabrics: table.getOnlyVanillaFabrics(),
     };
-    table.addFabric(fabric);
-  });
+    const stylesExpandedModJSON: ModLoaderJSON = {
+      id: `alsciaucat-plaids-${sectionID}`,
+      name: `Alsciaucat's Plaids - ${sectionName} - Styles Expanded Edition`,
+      author: "alsciaucat",
+      version: "0.1.0",
+      description: `A collection of ${sectionName} fabrics. Includes Styles Expanded tags!`,
+      banner: "pack-banner.png",
+      icon: "icon.png",
+      fabrics: table.getAllFabrics(),
+    };
 
-  const vanillaModJSON: ModLoaderJSON = {
-    id: `alsciaucat-plaids-${sectionID}`,
-    name: `Alsciaucat's Plaids - ${sectionName}`,
-    author: "alsciaucat",
-    version: "0.1.0",
-    description: `A collection of ${sectionName} fabrics`,
-    banner: "pack-banner.png",
-    icon: "icon.png",
-    fabrics: table.getOnlyVanillaFabrics(),
-  };
-  const stylesExpandedModJSON: ModLoaderJSON = {
-    id: `alsciaucat-plaids-${sectionID}`,
-    name: `Alsciaucat's Plaids - ${sectionName} - Styles Expanded Edition`,
-    author: "alsciaucat",
-    version: "0.1.0",
-    description: `A collection of ${sectionName} fabrics. Includes Styles Expanded tags!`,
-    banner: "pack-banner.png",
-    icon: "icon.png",
-    fabrics: table.getAllFabrics(),
-  };
-
-  writeFile(
-    `${BUILD_LOCATION}/${sectionID}-vanilla.json`,
-    JSON.stringify(vanillaModJSON, null, 2),
-  );
-  writeFile(
-    `${BUILD_LOCATION}/${sectionID}-se.json`,
-    JSON.stringify(stylesExpandedModJSON, null, 2),
-  );
-
-  const bbcode = new BBCodeTable<Fabric>();
-  bbcode.setRows(table.getAllFabrics());
-  bbcode.setColumns([
-    { header: "Name", getFromRow: (row: Fabric) => row.name },
-    { header: "Cost", getFromRow: (row: Fabric) => row.cost },
-    {
-      header: "Unlock Level",
-      getFromRow: (row: Fabric) =>
-        BBCodeTable.formatUnlockLevel(row.unlockLevel),
-    },
-    {
-      header: "Tags",
-      getFromRow: (row: Fabric) =>
-        row.tagWeights
-          .map(({ tag, weight }) => BBCodeTable.formatTag(tag, weight))
-          .join(", "),
-    },
-  ]);
-  bbcode.sortRows((a, b) => {
-    if (a.unlockLevel !== b.unlockLevel) {
-      return a.unlockLevel - b.unlockLevel;
-    }
-    return a.name < b.name ? -1 : 1;
-  });
-  writeFile(`${BUILD_LOCATION}/${sectionID}.bbcode`, bbcode.printTable());
-
-  Promise.all(imagePromises).then(() => {
-    const baseArchive = new AdmZip();
-    baseArchive.addLocalFolder(`${BUILD_LOCATION}/${sectionID}-img`, "img");
-    baseArchive.addLocalFile("assets/placeholder-icon.png", "", "icon.png");
-    baseArchive.addLocalFile(
-      "assets/placeholder-pack-banner.png",
-      "",
-      "pack-banner.png",
+    writeFile(
+      `${BUILD_LOCATION}/${sectionID}-vanilla.json`,
+      JSON.stringify(vanillaModJSON, null, 2),
+    );
+    writeFile(
+      `${BUILD_LOCATION}/${sectionID}-se.json`,
+      JSON.stringify(stylesExpandedModJSON, null, 2),
     );
 
-    const vanillaArchive = new AdmZip(baseArchive.toBuffer());
-    vanillaArchive.addFile("mod.json", JSON.stringify(vanillaModJSON));
-    vanillaArchive.writeZip(
-      `${BUILD_LOCATION}/alsciaucat-plaids-${sectionID}-${VERSION}.zip`,
-    );
+    const bbcode = new BBCodeTable<Fabric>();
+    bbcode.setRows(table.getAllFabrics());
+    bbcode.setColumns([
+      { header: "Name", getFromRow: (row: Fabric) => row.name },
+      { header: "Cost", getFromRow: (row: Fabric) => row.cost },
+      {
+        header: "Unlock Level",
+        getFromRow: (row: Fabric) =>
+          BBCodeTable.formatUnlockLevel(row.unlockLevel),
+      },
+      {
+        header: "Tags",
+        getFromRow: (row: Fabric) =>
+          row.tagWeights
+            .map(({ tag, weight }) => BBCodeTable.formatTag(tag, weight))
+            .join(", "),
+      },
+    ]);
+    bbcode.sortRows((a, b) => {
+      if (a.unlockLevel !== b.unlockLevel) {
+        return a.unlockLevel - b.unlockLevel;
+      }
+      return a.name < b.name ? -1 : 1;
+    });
+    writeFile(`${BUILD_LOCATION}/${sectionID}.bbcode`, bbcode.printTable());
 
-    const stylesExpandedArchive = new AdmZip(baseArchive.toBuffer());
-    stylesExpandedArchive.addFile(
-      "mod.json",
-      JSON.stringify(stylesExpandedModJSON),
-    );
-    stylesExpandedArchive.writeZip(
-      `${BUILD_LOCATION}/alsciaucat-plaids-${sectionID}-styles-expanded-${VERSION}.zip`,
-    );
-  });
-});
+    Promise.all(imagePromises).then(() => {
+      const baseArchive = new AdmZip();
+      baseArchive.addLocalFolder(`${BUILD_LOCATION}/${sectionID}-img`, "img");
+
+      const packBannerFilename = `plaids/assets/${sectionID}-banner.png`;
+      if (existsSync(packBannerFilename)) {
+        baseArchive.addLocalFile(packBannerFilename, "", "pack-banner.png");
+      } else {
+        console.warn(chalk.yellow(`Missing banner for ${sectionID}`));
+        baseArchive.addLocalFile(
+          "assets/placeholder-pack-banner.png",
+          "",
+          "pack-banner.png",
+        );
+      }
+
+      const packIconFilename = `${BUILD_LOCATION}/${sectionID}-img/${packIcon}.png`;
+      if (existsSync(packIconFilename)) {
+        baseArchive.addLocalFile(packIconFilename, "", "icon.png");
+      } else {
+        console.warn(
+          chalk.yellow(`Missing banner for ${sectionID} / ${packIcon}`),
+        );
+        baseArchive.addLocalFile("assets/placeholder-icon.png", "", "icon.png");
+      }
+
+      const vanillaArchive = new AdmZip(baseArchive.toBuffer());
+      vanillaArchive.addFile("mod.json", JSON.stringify(vanillaModJSON));
+      vanillaArchive.writeZip(
+        `${BUILD_LOCATION}/alsciaucat-plaids-${sectionID}-${VERSION}.zip`,
+      );
+
+      const stylesExpandedArchive = new AdmZip(baseArchive.toBuffer());
+      stylesExpandedArchive.addFile(
+        "mod.json",
+        JSON.stringify(stylesExpandedModJSON),
+      );
+      stylesExpandedArchive.writeZip(
+        `${BUILD_LOCATION}/alsciaucat-plaids-${sectionID}-styles-expanded-${VERSION}.zip`,
+      );
+    });
+  },
+);
