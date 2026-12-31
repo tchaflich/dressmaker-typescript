@@ -115,7 +115,7 @@ export const CarnationPink: PaletteColor = {
 };
 
 export const PeachBud: PaletteColor = {
-  code: "#fdb2ab",
+  code: "#fdbeab",
   name: "Peach Bud", // colorKit
   colorCategory: FabricColor.Pink,
   id: "peach-bud",
@@ -129,7 +129,7 @@ export const Sappanwood: PaletteColor = {
 };
 
 export const Pomegranate = {
-  code: "#b53d45",
+  code: "#b33744",
   name: "Pomegranate",
   colorCategory: FabricColor.Red,
   id: "pomegranate",

@@ -37,7 +37,7 @@ import { FabricTagVanilla } from "./referenceData/FabricTag.ts";
 type SolidColorFabricStuff = {
   color: PaletteColor;
   tags?: TagMap;
-  unlockLevel: number;
+  baseUnlockLevel: number;
 };
 
 export const colorFabricProperties: SolidColorFabricStuff[] = [
@@ -49,7 +49,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Formal]: 25,
       [FabricTagVanilla.Professional]: 50,
     },
-    unlockLevel: 1,
+    baseUnlockLevel: 1,
   },
   {
     color: Cream,
@@ -60,7 +60,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Playful]: 10,
       [FabricTagVanilla.Professional]: 25,
     },
-    unlockLevel: 1,
+    baseUnlockLevel: 1,
   },
   {
     color: DavyGrey,
@@ -69,7 +69,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Formal]: 25,
       [FabricTagVanilla.Professional]: 50,
     },
-    unlockLevel: 8,
+    baseUnlockLevel: 8,
   },
   {
     color: RainyDay,
@@ -78,7 +78,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Playful]: 10,
       [FabricTagVanilla.Professional]: 50,
     },
-    unlockLevel: 4,
+    baseUnlockLevel: 4,
   },
 
   {
@@ -89,7 +89,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Glamour]: 25,
       [FabricTagVanilla.Professional]: 50,
     },
-    unlockLevel: 3,
+    baseUnlockLevel: 3,
   },
   {
     color: PersianRed,
@@ -99,7 +99,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Risque]: 25,
       [FabricTagVanilla.Romantic]: 10,
     },
-    unlockLevel: 2,
+    baseUnlockLevel: 2,
   },
   {
     color: CarnationPink,
@@ -109,7 +109,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Romantic]: 50,
       [FabricTagVanilla.Playful]: 50,
     },
-    unlockLevel: 5,
+    baseUnlockLevel: 5,
   },
   {
     color: PeachBud,
@@ -119,7 +119,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Playful]: 25,
       [FabricTagVanilla.Romantic]: 80,
     },
-    unlockLevel: 6,
+    baseUnlockLevel: 6,
   },
   {
     color: Sappanwood,
@@ -127,7 +127,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Elegant]: 10,
       [FabricTagVanilla.Romantic]: 10,
     },
-    unlockLevel: 6,
+    baseUnlockLevel: 6,
   },
   {
     color: Pomegranate,
@@ -135,7 +135,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Risque]: 25,
       [FabricTagVanilla.Romantic]: 50,
     },
-    unlockLevel: 7,
+    baseUnlockLevel: 7,
   },
   {
     color: DustyViolet,
@@ -144,7 +144,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Cute]: 25,
       [FabricTagVanilla.Playful]: 50,
     },
-    unlockLevel: 3,
+    baseUnlockLevel: 3,
   },
   {
     color: MurasakiPurple,
@@ -152,14 +152,14 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Elegant]: 10,
       [FabricTagVanilla.Gothic]: 10,
     },
-    unlockLevel: 2,
+    baseUnlockLevel: 2,
   },
   {
     color: Raisin,
     tags: {
       [FabricTagVanilla.Elegant]: 10,
     },
-    unlockLevel: 4,
+    baseUnlockLevel: 4,
   },
   {
     color: AnilinePurple,
@@ -168,7 +168,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Elaborate]: 10,
       [FabricTagVanilla.Glamour]: 80,
     },
-    unlockLevel: 1, // IDEAL FUNERAL GARB
+    baseUnlockLevel: 0, // IDEAL FUNERAL GARB
   },
   {
     color: AbyssalBlue,
@@ -177,21 +177,21 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Gothic]: 25,
       [FabricTagVanilla.Professional]: 80,
     },
-    unlockLevel: 1,
+    baseUnlockLevel: 1,
   },
   {
     color: DeepIndigo,
     tags: {
       [FabricTagVanilla.Formal]: 25,
     },
-    unlockLevel: 2,
+    baseUnlockLevel: 2,
   },
   {
     color: Cobalt,
     tags: {
       [FabricTagVanilla.Casual]: 50,
     },
-    unlockLevel: 7,
+    baseUnlockLevel: 7,
   },
   {
     color: WoadSky,
@@ -200,7 +200,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Cute]: 25,
       [FabricTagVanilla.Playful]: 10,
     },
-    unlockLevel: 5,
+    baseUnlockLevel: 5,
   },
   {
     color: Verdigris,
@@ -209,7 +209,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Elegant]: 10,
       [FabricTagVanilla.Playful]: 10,
     },
-    unlockLevel: 6,
+    baseUnlockLevel: 6,
   },
   {
     color: SeaFoam,
@@ -218,7 +218,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Cute]: 25,
       [FabricTagVanilla.Playful]: 25,
     },
-    unlockLevel: 4,
+    baseUnlockLevel: 4,
   },
   {
     color: DarkPine,
@@ -226,12 +226,12 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Elegant]: 10,
       [FabricTagVanilla.Professional]: 25,
     },
-    unlockLevel: 1,
+    baseUnlockLevel: 1,
   },
   {
     color: Terrestrial,
     tags: {},
-    unlockLevel: 3,
+    baseUnlockLevel: 3,
   },
   {
     color: Artichoke,
@@ -239,7 +239,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Formal]: 10,
       [FabricTagVanilla.Professional]: 25,
     },
-    unlockLevel: 4,
+    baseUnlockLevel: 4,
   },
   {
     color: GreenTea,
@@ -247,7 +247,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Casual]: 25,
       [FabricTagVanilla.Cute]: 25,
     },
-    unlockLevel: 5,
+    baseUnlockLevel: 5,
   },
   {
     color: Saffron,
@@ -255,7 +255,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Cute]: 50,
       [FabricTagVanilla.Eclectic]: 10,
     },
-    unlockLevel: 7,
+    baseUnlockLevel: 7,
   },
   {
     color: Pumpkin,
@@ -263,7 +263,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Cute]: 25,
       [FabricTagVanilla.Eclectic]: 10,
     },
-    unlockLevel: 8,
+    baseUnlockLevel: 8,
   },
   {
     color: Sunlight,
@@ -272,7 +272,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Cute]: 25,
       [FabricTagVanilla.Playful]: 25,
     },
-    unlockLevel: 4,
+    baseUnlockLevel: 4,
   },
   {
     color: RootBeer,
@@ -280,7 +280,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Formal]: 10,
       [FabricTagVanilla.Professional]: 25,
     },
-    unlockLevel: 8,
+    baseUnlockLevel: 8,
   },
   {
     color: Cappuccino,
@@ -288,7 +288,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Formal]: 10,
       [FabricTagVanilla.Professional]: 50,
     },
-    unlockLevel: 5,
+    baseUnlockLevel: 5,
   },
   {
     color: Oatmeal,
@@ -297,6 +297,6 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Formal]: 10,
       [FabricTagVanilla.Professional]: 50,
     },
-    unlockLevel: 2,
+    baseUnlockLevel: 2,
   },
 ];

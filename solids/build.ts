@@ -34,36 +34,51 @@ console.log(chalk.bold.blue("Building Solids"));
 const VERSION = "0.1.0";
 
 const fabricTypes: FabricTypeVanilla[] = [
-  FabricTypeVanilla.Cotton,
   FabricTypeVanilla.Burlap,
+  FabricTypeVanilla.Cotton,
+  FabricTypeVanilla.Lace,
   FabricTypeVanilla.Linen,
-  FabricTypeVanilla.Wool,
+  FabricTypeVanilla.Sequin,
   FabricTypeVanilla.Silk,
   FabricTypeVanilla.Velvet,
-  FabricTypeVanilla.Lace,
-  FabricTypeVanilla.Sequin,
+  FabricTypeVanilla.Wool,
 ];
+
+const FABRIC_TYPE_UNLOCK_LEVEL_ADJUSTMENT: Record<FabricTypeVanilla, number> = {
+  [FabricTypeVanilla.Burlap]: -1,
+  [FabricTypeVanilla.Cotton]: -1,
+  [FabricTypeVanilla.Linen]: 0,
+  [FabricTypeVanilla.Silk]: 1,
+  [FabricTypeVanilla.Velvet]: 1,
+  [FabricTypeVanilla.Wool]: 0,
+  [FabricTypeVanilla.Lace]: 5,
+  [FabricTypeVanilla.Sequin]: 6,
+};
 
 if (colorFabricProperties.length !== getAllColors().length) {
   console.log(chalk.bold.red("Did you forget a color?"));
 }
 
-fabricTypes.forEach((fabricType, index) => {
+fabricTypes.forEach((fabricType) => {
   const table = new FabricTable();
   const defaultFabricTags = getDefaultFabricTags(fabricType);
 
-  colorFabricProperties.forEach(({ color, tags, unlockLevel }) => {
+  colorFabricProperties.forEach(({ color, tags, baseUnlockLevel }) => {
     const id = `${color.id}-${nameToId(fabricType)}`;
     const name = `${color.name} ${fabricType}`;
     const cost = getBaseFabricPrice(fabricType);
     const baseFabric = getDefaultBaseFabric(fabricType);
-    const staggeredUnlockLevel = unlockLevel + index;
+    const unlockLevel = lodash.clamp(
+      baseUnlockLevel + FABRIC_TYPE_UNLOCK_LEVEL_ADJUSTMENT[fabricType],
+      0,
+      50,
+    );
 
     const fabric: Fabric = {
       id,
       name,
       cost,
-      unlockLevel: staggeredUnlockLevel,
+      unlockLevel,
       baseFabric,
       fabricType,
       colors: [color.colorCategory],

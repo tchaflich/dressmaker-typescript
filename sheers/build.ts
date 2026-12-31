@@ -49,51 +49,53 @@ sheerFabricTypes.forEach((sheerFabricType: SheerType, index) => {
   const defaultFabricTags = getDefaultFabricTags(realFabricType);
   const baseFabric = SHEER_BASE_FABRIC[sheerFabricType];
 
-  colorFabricProperties.forEach(({ color, tags, unlockLevel }) => {
-    const id = `${color.id}-${nameToId(sheerFabricType)}`;
-    const name = `${color.name} ${sheerFabricType}`;
-    const cost = SHEER_FABRIC_COST[sheerFabricType];
-    const staggeredUnlockLevel = lodash.clamp(unlockLevel + index + 10, 50);
+  colorFabricProperties.forEach(
+    ({ color, tags, baseUnlockLevel: unlockLevel }) => {
+      const id = `${color.id}-${nameToId(sheerFabricType)}`;
+      const name = `${color.name} ${sheerFabricType}`;
+      const cost = SHEER_FABRIC_COST[sheerFabricType];
+      const staggeredUnlockLevel = lodash.clamp(unlockLevel + index + 10, 50);
 
-    const fabric: Fabric = {
-      id,
-      name,
-      cost,
-      unlockLevel: staggeredUnlockLevel,
-      baseFabric,
-      fabricType: realFabricType,
-      colors: [color.colorCategory],
-      material: {
-        shader: SHEER_SHADER,
-        color: Color(color.code).alpha(1).hexa(),
-        colors: {
-          _SpecularColor: Color(color.code).alpha(1).lighten(0.5).hexa(),
+      const fabric: Fabric = {
+        id,
+        name,
+        cost,
+        unlockLevel: staggeredUnlockLevel,
+        baseFabric,
+        fabricType: realFabricType,
+        colors: [color.colorCategory],
+        material: {
+          shader: SHEER_SHADER,
+          color: Color(color.code).alpha(1).hexa(),
+          colors: {
+            _SpecularColor: Color(color.code).alpha(1).lighten(0.5).hexa(),
+          },
+          floats: {},
         },
-        floats: {},
-      },
-      tagWeights: tagMapToWeightsList({
-        [FabricTagVanilla.Simple]: 50,
-        [FabricTagVanilla.Sheer]: 100,
-        ...defaultFabricTags,
-        ...tags,
-      }),
-    };
+        tagWeights: tagMapToWeightsList({
+          [FabricTagVanilla.Simple]: 50,
+          [FabricTagVanilla.Sheer]: 100,
+          ...defaultFabricTags,
+          ...tags,
+        }),
+      };
 
-    if (sheerFabricType === SheerType.Organza) {
-      fabric.material.keywords = [
-        "_ANISOTROPIC_ON",
-        "_DIFFUSEREDUCESSPECULAR_ON",
-        "_ALPHACLIP_ON",
-      ];
-      fabric.material.color = Color(color.code)
-        .alpha(parseInt("52", 16) / 255)
-        .hexa();
-      fabric.material.floats._SpecularLightStrength = 2.5;
-      fabric.material.colors._SpecularColor = Color(color.code).hexa();
-    }
+      if (sheerFabricType === SheerType.Organza) {
+        fabric.material.keywords = [
+          "_ANISOTROPIC_ON",
+          "_DIFFUSEREDUCESSPECULAR_ON",
+          "_ALPHACLIP_ON",
+        ];
+        fabric.material.color = Color(color.code)
+          .alpha(parseInt("52", 16) / 255)
+          .hexa();
+        fabric.material.floats._SpecularLightStrength = 2.5;
+        fabric.material.colors._SpecularColor = Color(color.code).hexa();
+      }
 
-    table.addFabric(fabric);
-  });
+      table.addFabric(fabric);
+    },
+  );
 
   console.log(
     `Creating ${chalk.green(table.getAllFabrics().length)} sheer fabrics for type ${chalk.green(sheerFabricType)}`,
@@ -207,37 +209,43 @@ patternedSheers.forEach(
     const realFabricType = fabricType ?? SHEER_FABRIC_TYPE[sheerFabricType];
     const defaultFabricTags = getDefaultFabricTags(realFabricType);
 
-    colorFabricProperties.forEach(({ color, tags, unlockLevel }) => {
-      const id = `${color.id}-${nameToId(typeName + " " + (sheerFabricType ?? realFabricType))}`;
-      const name = `${color.name} ${typeName} ${sheerFabricType ?? realFabricType}`;
-      const staggeredUnlockLevel = lodash.clamp(unlockLevel + index + 12, 50);
+    colorFabricProperties.forEach(
+      ({ color, tags, baseUnlockLevel: unlockLevel }) => {
+        const id = `${color.id}-${nameToId(typeName + " " + (sheerFabricType ?? realFabricType))}`;
+        const name = `${color.name} ${typeName} ${sheerFabricType ?? realFabricType}`;
+        const staggeredUnlockLevel = lodash.clamp(
+          unlockLevel + index + 12,
+          0,
+          50,
+        );
 
-      const fabric: Fabric = {
-        id,
-        name,
-        cost,
-        unlockLevel: staggeredUnlockLevel,
-        baseFabric,
-        fabricType: realFabricType,
-        colors: [color.colorCategory],
-        material: {
-          shader: SHEER_SHADER,
-          color: Color(color.code).alpha(1).hexa(),
-          colors: {
-            _SpecularColor: Color(color.code).alpha(1).lighten(0.5).hexa(),
+        const fabric: Fabric = {
+          id,
+          name,
+          cost,
+          unlockLevel: staggeredUnlockLevel,
+          baseFabric,
+          fabricType: realFabricType,
+          colors: [color.colorCategory],
+          material: {
+            shader: SHEER_SHADER,
+            color: Color(color.code).alpha(1).hexa(),
+            colors: {
+              _SpecularColor: Color(color.code).alpha(1).lighten(0.5).hexa(),
+            },
+            floats: {},
           },
-          floats: {},
-        },
-        tagWeights: tagMapToWeightsList({
-          [FabricTagVanilla.Patterned]: 100,
-          [FabricTagVanilla.Sheer]: sheerFabricType ? 100 : 50,
-          ...defaultFabricTags,
-          ...tags,
-        }),
-      };
+          tagWeights: tagMapToWeightsList({
+            [FabricTagVanilla.Patterned]: 100,
+            [FabricTagVanilla.Sheer]: sheerFabricType ? 100 : 50,
+            ...defaultFabricTags,
+            ...tags,
+          }),
+        };
 
-      table.addFabric(fabric);
-    });
+        table.addFabric(fabric);
+      },
+    );
 
     console.log(
       `Creating ${chalk.green(table.getAllFabrics().length)} sheer fabrics for type ${chalk.green(typeName)} ${chalk.green(sheerFabricType ?? realFabricType)}`,
