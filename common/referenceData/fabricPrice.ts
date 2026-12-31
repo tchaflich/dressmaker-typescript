@@ -16,6 +16,6 @@ export const BASE_FABRIC_PRICE: Record<FabricTypeVanilla, number> = {
   [FabricTypeVanilla.Wool]: 30,
 };
 
-export const getBaseFabricPrice = (fabricType: FabricTypeVanilla) => {
+export const getDefaultFabricCost = (fabricType: FabricTypeVanilla) => {
   return BASE_FABRIC_PRICE[fabricType];
 };

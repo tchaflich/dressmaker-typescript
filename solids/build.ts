@@ -11,7 +11,7 @@ import {
   getDefaultBaseFabric,
   getDefaultOpaqueMaterialProperties,
 } from "../common/referenceData/fabricDefaultValues.ts";
-import { getBaseFabricPrice } from "../common/referenceData/fabricPrice.ts";
+import { getDefaultFabricCost } from "../common/referenceData/fabricPrice.ts";
 import { FabricTagVanilla } from "../common/referenceData/FabricTag.ts";
 import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
 import {
@@ -66,7 +66,7 @@ fabricTypes.forEach((fabricType) => {
   colorFabricProperties.forEach(({ color, tags, baseUnlockLevel }) => {
     const id = `${color.id}-${nameToId(fabricType)}`;
     const name = `${color.name} ${fabricType}`;
-    const cost = getBaseFabricPrice(fabricType);
+    const cost = getDefaultFabricCost(fabricType);
     const baseFabric = getDefaultBaseFabric(fabricType);
     const unlockLevel = lodash.clamp(
       baseUnlockLevel + FABRIC_TYPE_UNLOCK_LEVEL_ADJUSTMENT[fabricType],

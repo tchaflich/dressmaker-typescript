@@ -10,7 +10,7 @@ import {
   getDefaultBaseFabric,
   getDefaultOpaqueMaterialProperties,
 } from "../common/referenceData/fabricDefaultValues.ts";
-import { getBaseFabricPrice } from "../common/referenceData/fabricPrice.ts";
+import { getDefaultFabricCost } from "../common/referenceData/fabricPrice.ts";
 import {
   FabricTagStylesExpanded,
   FabricTagVanilla,
@@ -114,7 +114,7 @@ sections.forEach(
         name: plaid.name,
         colors: plaid.colors,
         unlockLevel: plaid.unlockLevel,
-        cost: getBaseFabricPrice(plaid.fabricType),
+        cost: getDefaultFabricCost(plaid.fabricType),
         baseFabric: getDefaultBaseFabric(plaid.fabricType),
         fabricType: plaid.fabricType,
         tagWeights: tagMapToWeightsList({
