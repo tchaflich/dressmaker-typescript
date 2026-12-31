@@ -93,6 +93,6 @@ export class BBCodeTable<RowObject> {
   }
 
   public static formatCoordinatingColor(paletteColor: PaletteColor) {
-    return `${BBCodeTable.formatColorSwatch(paletteColor.code)} ${paletteColor.name}`;
+    return `${BBCodeTable.formatColorSwatch(paletteColor.code)}\u{00A0}${paletteColor.name}`;
   }
 }

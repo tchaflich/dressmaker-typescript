@@ -169,7 +169,8 @@ describe("BBCodeTable", () => {
         };
         expect(
           BBCodeTable.formatCoordinatingColor(color as PaletteColor),
-        ).toEqual(`[color="#00ff00"]█[/color] Electric Green`);
+          // eslint-disable-next-line no-irregular-whitespace
+        ).toEqual(`[color="#00ff00"]█[/color] Electric Green`);
       });
     });
   });
