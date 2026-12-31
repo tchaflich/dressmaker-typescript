@@ -4,6 +4,10 @@
 
 This is a series of scripts that I use to generate my mod library for the game Dressmaker.
 
+This is not a mod you can run - for that, visit my Nexus page (link TBD). This just generates the images according to my definitions, creates the mod JSONs, and packs everything together.
+
+If you want to build the project yourself, it's a standard node/npm install process - `npm ci` to install dependencies, and `npm run build` to build the project.
+
 ---
 
 ## Credits & Thanks
