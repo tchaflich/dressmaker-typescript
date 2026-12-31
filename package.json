@@ -10,7 +10,8 @@
     "build:plaids": "tsx plaids/build.ts",
     "build:solids": "tsx solids/build.ts",
     "build:sheers": "tsx sheers/build.ts",
-    "build": "rimraf build && mkdir build && npm run build:plaids && npm run build:solids && npm run build:sheers"
+    "build:gradients": "tsx gradients/build.ts",
+    "build": "rimraf build && mkdir build && npm run build:plaids && npm run build:solids && npm run build:sheers && npm run build:gradients"
   },
   "author": {
     "email": "tchaflich@gmail.com",
