@@ -1,3 +1,4 @@
+import { PaletteColor } from "../colorPalette.ts";
 import { FabricTagVanilla } from "../referenceData/FabricTag.ts";
 import { BBCodeTable } from "./BBCodeTable.ts";
 
@@ -120,40 +121,56 @@ describe("BBCodeTable", () => {
       );
     });
   });
-  describe("formatUnlockLevel", () => {
-    test("formats Unknown ranks I-V", () => {
-      expect(BBCodeTable.formatUnlockLevel(0)).toBe("Lv 0 - Unknown I");
-      expect(BBCodeTable.formatUnlockLevel(1)).toBe("Lv 1 - Unknown II");
-      expect(BBCodeTable.formatUnlockLevel(2)).toBe("Lv 2 - Unknown III");
-      expect(BBCodeTable.formatUnlockLevel(3)).toBe("Lv 3 - Unknown IV");
-      expect(BBCodeTable.formatUnlockLevel(4)).toBe("Lv 4 - Unknown V");
+
+  describe("static formatters", () => {
+    describe("formatUnlockLevel", () => {
+      test("formats Unknown ranks I-V", () => {
+        expect(BBCodeTable.formatUnlockLevel(0)).toBe("Lv 0 - Unknown I");
+        expect(BBCodeTable.formatUnlockLevel(1)).toBe("Lv 1 - Unknown II");
+        expect(BBCodeTable.formatUnlockLevel(2)).toBe("Lv 2 - Unknown III");
+        expect(BBCodeTable.formatUnlockLevel(3)).toBe("Lv 3 - Unknown IV");
+        expect(BBCodeTable.formatUnlockLevel(4)).toBe("Lv 4 - Unknown V");
+      });
+      test("formats Novice ranks I-V", () => {
+        expect(BBCodeTable.formatUnlockLevel(5)).toBe("Lv 5 - Novice I");
+        expect(BBCodeTable.formatUnlockLevel(6)).toBe("Lv 6 - Novice II");
+        expect(BBCodeTable.formatUnlockLevel(7)).toBe("Lv 7 - Novice III");
+        expect(BBCodeTable.formatUnlockLevel(8)).toBe("Lv 8 - Novice IV");
+        expect(BBCodeTable.formatUnlockLevel(9)).toBe("Lv 9 - Novice V");
+      });
+      test("formats Master ranks I-V", () => {
+        expect(BBCodeTable.formatUnlockLevel(45)).toBe("Lv 45 - Master I");
+        expect(BBCodeTable.formatUnlockLevel(46)).toBe("Lv 46 - Master II");
+        expect(BBCodeTable.formatUnlockLevel(47)).toBe("Lv 47 - Master III");
+        expect(BBCodeTable.formatUnlockLevel(48)).toBe("Lv 48 - Master IV");
+        expect(BBCodeTable.formatUnlockLevel(49)).toBe("Lv 49 - Master V");
+      });
+      test("formats Grandmaster rank", () => {
+        expect(BBCodeTable.formatUnlockLevel(50)).toBe("Lv 50 - Grandmaster");
+      });
+      test("throws error for invalid unlockLevel", () => {
+        expect(() => BBCodeTable.formatUnlockLevel(51)).toThrow();
+      });
     });
-    test("formats Novice ranks I-V", () => {
-      expect(BBCodeTable.formatUnlockLevel(5)).toBe("Lv 5 - Novice I");
-      expect(BBCodeTable.formatUnlockLevel(6)).toBe("Lv 6 - Novice II");
-      expect(BBCodeTable.formatUnlockLevel(7)).toBe("Lv 7 - Novice III");
-      expect(BBCodeTable.formatUnlockLevel(8)).toBe("Lv 8 - Novice IV");
-      expect(BBCodeTable.formatUnlockLevel(9)).toBe("Lv 9 - Novice V");
+
+    describe("formatTag", () => {
+      test("returns tag string", () => {
+        expect(BBCodeTable.formatTag(FabricTagVanilla.Casual, 25)).toEqual(
+          "Casual 25",
+        );
+      });
     });
-    test("formats Master ranks I-V", () => {
-      expect(BBCodeTable.formatUnlockLevel(45)).toBe("Lv 45 - Master I");
-      expect(BBCodeTable.formatUnlockLevel(46)).toBe("Lv 46 - Master II");
-      expect(BBCodeTable.formatUnlockLevel(47)).toBe("Lv 47 - Master III");
-      expect(BBCodeTable.formatUnlockLevel(48)).toBe("Lv 48 - Master IV");
-      expect(BBCodeTable.formatUnlockLevel(49)).toBe("Lv 49 - Master V");
-    });
-    test("formats Grandmaster rank", () => {
-      expect(BBCodeTable.formatUnlockLevel(50)).toBe("Lv 50 - Grandmaster");
-    });
-    test("throws error for invalid unlockLevel", () => {
-      expect(() => BBCodeTable.formatUnlockLevel(51)).toThrow();
-    });
-  });
-  describe("formatTag", () => {
-    test("returns tag string", () => {
-      expect(BBCodeTable.formatTag(FabricTagVanilla.Casual, 25)).toEqual(
-        "Casual 25",
-      );
+
+    describe("formatCoordinatingColor", () => {
+      test("formats color", () => {
+        const color: Pick<PaletteColor, "code" | "name"> = {
+          code: "#00ff00",
+          name: "Electric Green",
+        };
+        expect(
+          BBCodeTable.formatCoordinatingColor(color as PaletteColor),
+        ).toEqual(`[color="#00ff00"]█[/color] Electric Green`);
+      });
     });
   });
 });

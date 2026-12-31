@@ -8,17 +8,13 @@ console.log(chalk.bold.bgBlue.white("Building Reference Files"));
 
 const allPaletteColors = getAllColors();
 
-const getColorSwatch = (code: string): string => {
-  return `[color="${code}"]█[/color]`;
-};
-
 const colorPaletteTable = new BBCodeTable<PaletteColor>();
 colorPaletteTable.setRows(allPaletteColors);
 colorPaletteTable.setColumns([
   {
     header: "Color code",
     getFromRow: (row) =>
-      `${getColorSwatch(row.code)} ${row.code.toUpperCase()}`,
+      `${BBCodeTable.formatColorSwatch(row.code)} ${row.code.toUpperCase()}`,
   },
   { header: "Name", getFromRow: (row) => row.name },
   { header: "Family", getFromRow: (row) => row.colorCategory },

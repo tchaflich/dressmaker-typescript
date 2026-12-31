@@ -1,3 +1,5 @@
+import { PaletteColor } from "../colorPalette.ts";
+
 type Stringable = string | number | undefined | null;
 
 type Column<T> = {
@@ -84,5 +86,13 @@ export class BBCodeTable<RowObject> {
 
   public static formatTag(tag: string, weight: number) {
     return `${tag} ${weight}`;
+  }
+
+  public static formatColorSwatch(colorCode: string) {
+    return `[color="${colorCode}"]█[/color]`;
+  }
+
+  public static formatCoordinatingColor(paletteColor: PaletteColor) {
+    return `${BBCodeTable.formatColorSwatch(paletteColor.code)} ${paletteColor.name}`;
   }
 }
