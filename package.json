@@ -12,7 +12,8 @@
     "build:sheers": "tsx sheers/build.ts",
     "build:gradients": "tsx gradients/build.ts",
     "build:common": "tsx common/build.ts",
-    "build": "rimraf build && mkdir build && npm run build:common && npm run build:plaids && npm run build:solids && npm run build:sheers && npm run build:gradients"
+    "build:shotSilks": "tsx shotSilks/build.ts",
+    "build": "rimraf build && mkdir build && npm run build:common && npm run build:plaids && npm run build:solids && npm run build:sheers && npm run build:gradients && npm run build:shotSilks"
   },
   "author": {
     "email": "tchaflich@gmail.com",
