@@ -26,6 +26,26 @@ describe("plaidToColorArray", () => {
       ["#00ff00", "#ff0000"],
     ]);
   });
+  test("defaults to plaid weave", () => {
+    const warp = [
+      { size: 1, color: { code: "#ff00ff" } as PaletteColor },
+      { size: 1, color: { code: "#ff0000" } as PaletteColor },
+    ];
+    const weft = [
+      { size: 1, color: { code: "#00ff00" } as PaletteColor },
+      { size: 1, color: { code: "#0000ff" } as PaletteColor },
+    ];
+
+    expect(
+      plaidToColorArray({
+        warp,
+        weft,
+      }),
+    ).toEqual([
+      ["#ff00ff", "#0000ff"],
+      ["#00ff00", "#ff0000"],
+    ]);
+  });
   test("weft same as warp", () => {
     const warp = [
       { size: 2, color: { code: "#ff00ff" } as PaletteColor },

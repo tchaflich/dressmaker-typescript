@@ -42,4 +42,24 @@ describe("generateGradient", () => {
       }),
     ).toEqual(["#000000FF", "#808080FF", "#FFFFFFFF"]);
   });
+  test("takes the short way around a hue path", () => {
+    expect(
+      generateGradient({
+        startColor: "#bb9e7c",
+        endColor: "#6A4E6E",
+        steps: 10,
+      }),
+    ).toEqual([
+      "#BB9E7CFF",
+      "#B28C77FF",
+      "#AA7C72FF",
+      "#A16D6EFF",
+      "#996872FF",
+      "#906375FF",
+      "#885E76FF",
+      "#7F5976FF",
+      "#775374FF",
+      "#6A4E6EFF",
+    ]);
+  });
 });
