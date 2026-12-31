@@ -4,7 +4,7 @@ import {
   DarkPine,
   GreenTea,
   Pomegranate,
-  SeaFoam,
+  SeaGlassTeal,
   Shadow,
   Terrestrial,
 } from "../common/colorPalette.ts";
@@ -70,7 +70,7 @@ export const MonochromeWindowpanePlaid: Plaid = {
   },
   warp: [
     { size: 2, color: Cream },
-    { size: 46, color: Shadow },
+    { size: 64, color: Shadow },
   ],
   weftSameAsWarp: true,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,
@@ -85,8 +85,8 @@ export const SeaBreezeWindowpane: Plaid = {
   scale: 18,
   tags: {},
   warp: [
-    { size: 2, color: SeaFoam },
-    { size: 24, color: AbyssalBlue },
+    { size: 2, color: SeaGlassTeal },
+    { size: 64, color: AbyssalBlue },
   ],
   weftSameAsWarp: true,
   weavePattern: WEAVE_PATTERN_TWILL_2_2,

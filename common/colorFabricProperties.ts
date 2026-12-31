@@ -24,12 +24,12 @@ import {
   RootBeer,
   Saffron,
   Sappanwood,
-  SeaFoam,
+  SeaGlassTeal,
   Shadow,
   Sunlight,
   Terrestrial,
   Verdigris,
-  WoadSky,
+  WoadBlue,
 } from "./colorPalette.ts";
 import { TagMap } from "./referenceData/defaultFabricTags.ts";
 import { FabricTagVanilla } from "./referenceData/FabricTag.ts";
@@ -194,7 +194,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
     baseUnlockLevel: 7,
   },
   {
-    color: WoadSky,
+    color: WoadBlue,
     tags: {
       [FabricTagVanilla.Casual]: 50,
       [FabricTagVanilla.Cute]: 25,
@@ -212,7 +212,7 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
     baseUnlockLevel: 6,
   },
   {
-    color: SeaFoam,
+    color: SeaGlassTeal,
     tags: {
       [FabricTagVanilla.Casual]: 25,
       [FabricTagVanilla.Cute]: 25,

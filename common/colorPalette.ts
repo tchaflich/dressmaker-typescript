@@ -78,7 +78,7 @@ export const DavyGrey: PaletteColor = {
 };
 
 export const RainyDay: PaletteColor = {
-  code: "#576f84",
+  code: "#5e778c",
   colorCategory: FabricColor.Grey,
   name: "Rainy Day",
   id: "rainy-day",
@@ -115,8 +115,8 @@ export const CarnationPink: PaletteColor = {
 };
 
 export const PeachBud: PaletteColor = {
-  code: "#fdbeab",
-  name: "Peach Bud", // colorKit
+  code: "#ffad95",
+  name: "Peach Bud",
   colorCategory: FabricColor.Pink,
   id: "peach-bud",
 };
@@ -129,7 +129,7 @@ export const Sappanwood: PaletteColor = {
 };
 
 export const Pomegranate = {
-  code: "#b33744",
+  code: "#6b1227",
   name: "Pomegranate",
   colorCategory: FabricColor.Red,
   id: "pomegranate",
@@ -188,10 +188,10 @@ export const Cobalt: PaletteColor = {
   id: "cobalt",
 };
 
-export const WoadSky: PaletteColor = {
-  code: "#6D8EAD",
+export const WoadBlue: PaletteColor = {
+  code: "#557db8",
   colorCategory: FabricColor.Blue,
-  name: "Woad Sky",
+  name: "Woad Blue",
   id: "woad-sky",
 };
 
@@ -205,9 +205,9 @@ export const Verdigris: PaletteColor = {
   id: "verdigris",
 };
 
-export const SeaFoam: PaletteColor = {
-  code: "#79bcc2",
-  name: "Sea Foam", // risograph colors
+export const SeaGlassTeal: PaletteColor = {
+  code: "#9edede",
+  name: "Sea Glass",
   colorCategory: FabricColor.Blue,
   id: "sea-foam",
 };

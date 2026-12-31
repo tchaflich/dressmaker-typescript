@@ -5,7 +5,7 @@ import {
   DustyViolet,
   Oatmeal,
   PaletteColor,
-  Pomegranate,
+  PersianRed,
   Pumpkin,
   RainyDay,
   Raisin,
@@ -61,7 +61,7 @@ export const BuffaloCheck: Plaid = {
   name: "Buffalo Check",
   colors: [FabricColor.Black, FabricColor.Red],
   warp: [
-    { size: 24, color: Pomegranate },
+    { size: 24, color: PersianRed },
     { size: 24, color: Shadow },
   ],
   weftSameAsWarp: true,

@@ -4,7 +4,7 @@ import {
   GreenTea,
   Oatmeal,
   Raisin,
-  WoadSky,
+  WoadBlue,
 } from "../common/colorPalette.ts";
 import { FabricColor } from "../common/referenceData/FabricColor.ts";
 import { Gradient } from "./Gradient.ts";
@@ -21,7 +21,7 @@ export const MatchaTime: Gradient = {
 export const MistyMountains: Gradient = {
   id: "misty-mountains",
   name: "Misty Mountains",
-  colorStops: [DeepIndigo, WoadSky, GreenTea],
+  colorStops: [DeepIndigo, WoadBlue, GreenTea],
   fabricColors: [FabricColor.Blue, FabricColor.Green],
   unlockLevel: 24,
   tags: {},
