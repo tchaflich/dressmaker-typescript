@@ -22,6 +22,7 @@ import {
 import { BBCodeTable } from "../common/utilityFunctions/BBCodeTable.ts";
 import { colorArrayToBuffer } from "../common/utilityFunctions/colorArrayToBuffer.ts";
 import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
+import { processImage } from "../common/utilityFunctions/imageProcessing.ts";
 import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
 import * as checks from "./checkAndGinghamDefinitions.ts";
 import * as fashion from "./fashionPlaidDefinitions.ts";
@@ -30,7 +31,6 @@ import * as madras from "./madrasDefinitions.ts";
 import { isPlaid, Plaid } from "./PlaidDefinition.ts";
 import { plaidToColorArray } from "./plaidToColorArray.ts";
 import * as tartans from "./tartanDefinitions.ts";
-import { processImage } from "../common/utilityFunctions/imageProcessing.ts";
 
 const BUILD_LOCATION = "build/plaids";
 const VERSION = "0.1.0";
@@ -89,6 +89,8 @@ sections.forEach(
     const table = new FabricTable();
     const imagePromises: Array<Promise<unknown>> = [];
 
+    const bbcode = new BBCodeTable<{ fabric: Fabric; plaid: Plaid }>();
+
     fabrics.forEach((plaid) => {
       const colorArray = plaidToColorArray(plaid);
       const { buffer, width, height } = colorArrayToBuffer(colorArray);
@@ -130,6 +132,10 @@ sections.forEach(
         },
       };
       table.addFabric(fabric);
+      bbcode.addRow({
+        fabric,
+        plaid,
+      });
     });
 
     const vanillaModJSON: ModLoaderJSON = {
@@ -162,29 +168,44 @@ sections.forEach(
       JSON.stringify(stylesExpandedModJSON, null, 2),
     );
 
-    const bbcode = new BBCodeTable<Fabric>();
-    bbcode.setRows(table.getAllFabrics());
+    // bbcode.setRows(table.getAllFabrics());
     bbcode.setColumns([
-      { header: "Name", getFromRow: (row: Fabric) => row.name },
-      { header: "Cost", getFromRow: (row: Fabric) => row.cost },
+      { header: "Name", getFromRow: (row) => row.fabric.name },
+      { header: "Cost", getFromRow: (row) => row.fabric.cost },
       {
         header: "Unlock Level",
-        getFromRow: (row: Fabric) =>
-          BBCodeTable.formatUnlockLevel(row.unlockLevel),
+        getFromRow: (row) =>
+          BBCodeTable.formatUnlockLevel(row.fabric.unlockLevel),
       },
       {
         header: "Tags",
-        getFromRow: (row: Fabric) =>
-          row.tagWeights
+        getFromRow: (row) =>
+          row.fabric.tagWeights
             .map(({ tag, weight }) => BBCodeTable.formatTag(tag, weight))
             .join(", "),
       },
+      {
+        header: "Colors",
+        getFromRow: (row) => {
+          const paletteColors = lodash
+            .uniq([
+              ...row.plaid.warp.map(({ color }) => color),
+              ...(row.plaid.weft
+                ? row.plaid.weft.map(({ color }) => color)
+                : []),
+            ])
+            .sort((a, b) => (a.name < b.name ? -1 : 1));
+          return paletteColors
+            .map(BBCodeTable.formatCoordinatingColor)
+            .join(", ");
+        },
+      },
     ]);
     bbcode.sortRows((a, b) => {
-      if (a.unlockLevel !== b.unlockLevel) {
-        return a.unlockLevel - b.unlockLevel;
+      if (a.fabric.unlockLevel !== b.fabric.unlockLevel) {
+        return a.fabric.unlockLevel - b.fabric.unlockLevel;
       }
-      return a.name < b.name ? -1 : 1;
+      return a.fabric.name < b.fabric.name ? -1 : 1;
     });
     writeFile(`${BUILD_LOCATION}/${sectionID}.bbcode`, bbcode.printTable());
 
