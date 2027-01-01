@@ -32,7 +32,7 @@ import { isPlaid, Plaid } from "./PlaidDefinition.ts";
 import { plaidToColorArray } from "./plaidToColorArray.ts";
 import * as tartans from "./tartanDefinitions.ts";
 
-const BUILD_LOCATION = "build/plaids";
+const BUILD_LOCATION = "build/plaid";
 const VERSION = "0.1.0";
 
 rimrafSync(BUILD_LOCATION);

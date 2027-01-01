@@ -24,7 +24,7 @@ import { Gradient, isGradient } from "./Gradient.ts";
 import { generateGradient } from "./generateGradient.ts";
 import * as silkGradients from "./silkDefinitions.ts";
 
-const BUILD_LOCATION = "build/gradients";
+const BUILD_LOCATION = "build/gradient";
 
 rimrafSync(BUILD_LOCATION);
 mkdirSync(BUILD_LOCATION, { recursive: true });

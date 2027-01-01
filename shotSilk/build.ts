@@ -19,7 +19,7 @@ import * as definitions from "./definitions.ts";
 import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
 import { getDefaultFabricTags } from "../common/referenceData/defaultFabricTags.ts";
 
-const BUILD_LOCATION = "build/shotSilks";
+const BUILD_LOCATION = "build/shotSilk";
 const VERSION = "0.1.0";
 
 rimrafSync(BUILD_LOCATION);

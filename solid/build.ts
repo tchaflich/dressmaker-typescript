@@ -24,7 +24,7 @@ import { nameToId } from "../common/utilityFunctions/nameToId.ts";
 import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
 import { colorFabricProperties } from "../common/colorFabricProperties.ts";
 
-const BUILD_LOCATION = "build/solids";
+const BUILD_LOCATION = "build/solid";
 
 rimrafSync(BUILD_LOCATION);
 mkdirSync(BUILD_LOCATION, { recursive: true });

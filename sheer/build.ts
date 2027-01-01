@@ -25,7 +25,7 @@ import {
 } from "./constants.ts";
 import { FabricTypeVanilla } from "../common/referenceData/FabricType.ts";
 
-const BUILD_LOCATION = "build/sheers";
+const BUILD_LOCATION = "build/sheer";
 
 rimrafSync(BUILD_LOCATION);
 mkdirSync(BUILD_LOCATION, { recursive: true });
