@@ -16,6 +16,8 @@ import { BBCodeTable } from "../common/utilityFunctions/BBCodeTable.ts";
 import { FabricTable } from "../common/utilityFunctions/FabricTable.ts";
 import { isShotSilk } from "./ShotSilk.ts";
 import * as definitions from "./definitions.ts";
+import { tagMapToWeightsList } from "../common/utilityFunctions/tagMapToWeightsList.ts";
+import { getDefaultFabricTags } from "../common/referenceData/defaultFabricTags.ts";
 
 const BUILD_LOCATION = "build/shotSilks";
 const VERSION = "0.1.0";
@@ -35,15 +37,13 @@ shotSilks.forEach((shotSilk) => {
     name: shotSilk.name,
     cost: getDefaultFabricCost(FabricTypeVanilla.Silk),
     unlockLevel: shotSilk.unlockLevel,
-    // baseFabric: getDefaultBaseFabric(FabricTypeVanilla.Silk),
-    // baseFabric: "Silk Ebony Egoli",
     baseFabric: "SilkBicolourPurple",
     fabricType: FabricTypeVanilla.Silk,
-    colors: lodash.uniq([
-      shotSilk.mainColor.colorCategory,
-      shotSilk.shineColor.colorCategory,
-    ]),
-    tagWeights: [],
+    colors: [shotSilk.mainColor.colorCategory],
+    tagWeights: tagMapToWeightsList({
+      ...getDefaultFabricTags(FabricTypeVanilla.Silk),
+      ...shotSilk.tags,
+    }),
     material: {
       ...getDefaultOpaqueMaterialProperties(FabricTypeVanilla.Silk),
       color: shotSilk.mainColor.code,
@@ -52,8 +52,11 @@ shotSilks.forEach((shotSilk) => {
       },
       floats: {
         _AnisoAngle: 116.0,
-        _SpecularLightStrength: 2,
-        _SpecularTint: 0.5,
+        // _SpecularLightStrength: 2,
+        // _SpecularTint: 0.5,
+        _SpecularLightStrength: 0.8,
+        _SpecularTint: 0.1,
+        _Smoothness: 0.3,
       },
     },
   };
