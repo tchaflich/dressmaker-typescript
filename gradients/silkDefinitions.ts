@@ -1,14 +1,21 @@
 import {
   AbyssalBlue,
+  AnilinePurple,
   Artichoke,
   Cappuccino,
+  CarnationPink,
+  Cream,
   DavyGrey,
   DeepIndigo,
   Garnet,
   GreenTea,
   MurasakiPurple,
+  Oatmeal,
+  PeachBud,
   Pumpkin,
   RainyDay,
+  Raisin,
+  Sappanwood,
   Sunlight,
   Terrestrial,
   WoadBlue,
@@ -60,29 +67,69 @@ export const Nimbus: Gradient = {
 export const PumpkinPatch: Gradient = {
   id: "pumpkin-patch",
   name: "Pumpkin Patch Gradient Silk",
-  colorStops: [Artichoke, GreenTea, Sunlight, Pumpkin, Cappuccino],
+  colorStops: [Artichoke, Sunlight, Pumpkin, Cappuccino],
   fabricColors: [FabricColor.Orange, FabricColor.Green],
   unlockLevel: 20,
   fabricType: FabricTypeVanilla.Silk,
   tags: {},
 };
 
-// export const PeanutButterJellyAgain: Gradient = {
-//   id: "oatmeal-raisin",
-//   name: "Sunrise Gradient Silk",
-//   colorStops: [Oatmeal, Raisin],
-//   fabricColors: [FabricColor.Brown, FabricColor.Purple],
-//   unlockLevel: 20,
-//   fabricType: FabricTypeVanilla.Silk,
-//   tags: {},
-// };
+export const PeachesAndCream: Gradient = {
+  id: "peaches-and-cream",
+  name: "Peaches & Cream Gradient Silk",
+  colorStops: [PeachBud, Cream],
+  fabricColors: [FabricColor.Pink],
+  unlockLevel: 20,
+  fabricType: FabricTypeVanilla.Silk,
+  tags: {},
+};
 
-// export const HotLava: Gradient = {
-//   id: "hot-lava",
-//   name: "rename me (hot lava)",
-//   colorStops: [Saffron, PersianRed, Garnet],
-//   fabricColors: [FabricColor.Yellow],
-//   unlockLevel: 10,
-//   fabricType: FabricTypeVanilla.Silk,
-//   tags: {},
-// };
+export const Grapevine: Gradient = {
+  id: "grapevine",
+  name: "Grapevine Gradient Silk",
+  colorStops: [Raisin, Raisin, Cream, GreenTea, Terrestrial, Terrestrial],
+  fabricColors: [FabricColor.Purple, FabricColor.Green],
+  fabricType: FabricTypeVanilla.Silk,
+  tags: {},
+  unlockLevel: 20,
+};
+
+export const Ametrine: Gradient = {
+  id: "ametrine",
+  name: "Ametrine Gradient Silk",
+  colorStops: [MurasakiPurple, Raisin, Cream, Sunlight],
+  fabricColors: [FabricColor.Purple, FabricColor.Yellow],
+  fabricType: FabricTypeVanilla.Silk,
+  tags: {},
+  unlockLevel: 20,
+};
+
+export const PinkLemonade: Gradient = {
+  id: "morning-lotus",
+  name: "Pink Lemonade Gradient Silk",
+  colorStops: [Cream, Sunlight, CarnationPink, Sappanwood],
+  fabricColors: [FabricColor.Yellow, FabricColor.Pink],
+  fabricType: FabricTypeVanilla.Silk,
+  tags: {},
+  unlockLevel: 20,
+};
+
+export const AnilineWoad: Gradient = {
+  id: "aniline-woad",
+  name: "Aniline-Woad Gradient Silk",
+  colorStops: [AnilinePurple, WoadBlue],
+  fabricColors: [FabricColor.Purple, FabricColor.Blue],
+  fabricType: FabricTypeVanilla.Silk,
+  tags: {},
+  unlockLevel: 20,
+};
+
+export const PeanutButterJellyAgain: Gradient = {
+  id: "oatmeal-raisin",
+  name: "Lunchtime Gradient Silk",
+  colorStops: [Oatmeal, Raisin],
+  fabricColors: [FabricColor.Brown, FabricColor.Purple],
+  unlockLevel: 20,
+  fabricType: FabricTypeVanilla.Silk,
+  tags: {},
+};

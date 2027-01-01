@@ -55,6 +55,8 @@ sections.forEach(({ gradients, sectionID, sectionName }) => {
   const imagePromises: Array<Promise<unknown>> = [];
   const table = new FabricTable();
 
+  const bbcode = new BBCodeTable<{ fabric: Fabric; gradient: Gradient }>();
+
   gradients.forEach((gradient) => {
     const stepsEach = Math.floor(
       TARGET_HEIGHT / (gradient.colorStops.length - 1),
@@ -105,6 +107,7 @@ sections.forEach(({ gradients, sectionID, sectionName }) => {
     };
 
     table.addFabric(fabric);
+    bbcode.addRow({ fabric, gradient });
   });
 
   console.log(
@@ -141,29 +144,37 @@ sections.forEach(({ gradients, sectionID, sectionName }) => {
     JSON.stringify(stylesExpandedModJSON, null, 2),
   );
 
-  const bbcode = new BBCodeTable<Fabric>();
-  bbcode.setRows(table.getAllFabrics());
   bbcode.setColumns([
-    { header: "Name", getFromRow: (row: Fabric) => row.name },
-    { header: "Cost", getFromRow: (row: Fabric) => row.cost },
+    { header: "Name", getFromRow: (row) => row.fabric.name },
+    { header: "Cost", getFromRow: (row) => row.fabric.cost },
     {
       header: "Unlock Level",
-      getFromRow: (row: Fabric) =>
-        BBCodeTable.formatUnlockLevel(row.unlockLevel),
+      getFromRow: (row) =>
+        BBCodeTable.formatUnlockLevel(row.fabric.unlockLevel),
     },
     {
       header: "Tags",
-      getFromRow: (row: Fabric) =>
-        row.tagWeights
+      getFromRow: (row) =>
+        row.fabric.tagWeights
           .map(({ tag, weight }) => BBCodeTable.formatTag(tag, weight))
           .join(", "),
     },
+    {
+      header: "Colors",
+      getFromRow: (row) => {
+        return lodash
+          .uniq(row.gradient.colorStops)
+          .sort((a, b) => (a.name > b.name ? 1 : -1))
+          .map((color) => BBCodeTable.formatCoordinatingColor(color))
+          .join(", ");
+      },
+    },
   ]);
   bbcode.sortRows((a, b) => {
-    if (a.unlockLevel !== b.unlockLevel) {
-      return a.unlockLevel - b.unlockLevel;
+    if (a.fabric.unlockLevel !== b.fabric.unlockLevel) {
+      return a.fabric.unlockLevel - b.fabric.unlockLevel;
     }
-    return a.name < b.name ? -1 : 1;
+    return a.fabric.name < b.fabric.name ? -1 : 1;
   });
   writeFile(
     `${BUILD_LOCATION}/gradient-${sectionID}.bbcode`,
