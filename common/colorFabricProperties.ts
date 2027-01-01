@@ -30,6 +30,7 @@ import {
   Terrestrial,
   Verdigris,
   WoadBlue,
+  Turmeric,
 } from "./colorPalette.ts";
 import { TagMap } from "./referenceData/defaultFabricTags.ts";
 import { FabricTagVanilla } from "./referenceData/FabricTag.ts";
@@ -256,6 +257,13 @@ export const colorFabricProperties: SolidColorFabricStuff[] = [
       [FabricTagVanilla.Eclectic]: 10,
     },
     baseUnlockLevel: 7,
+  },
+  {
+    color: Turmeric,
+    tags: {
+      [FabricTagVanilla.Playful]: 20,
+    },
+    baseUnlockLevel: 2,
   },
   {
     color: Pumpkin,

@@ -257,6 +257,13 @@ export const Saffron: PaletteColor = {
   id: "saffron",
 };
 
+export const Turmeric: PaletteColor = {
+  code: "#E69B3A",
+  colorCategory: FabricColor.Orange,
+  name: "Turmeric",
+  id: "turmeric",
+};
+
 export const Pumpkin: PaletteColor = {
   code: "#FF7518",
   colorCategory: FabricColor.Orange,
